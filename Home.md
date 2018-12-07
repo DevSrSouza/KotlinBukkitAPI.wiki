@@ -5,4 +5,4 @@ KotlinBukkitAPI is a library in Kotlin that contains a bunch things like, DSL, e
 This wiki contains the following pages:
 
  - [Introduction](#Home) - This page
- - [Getting Started](Getting Started)
+ - [Getting Started](Getting-Started)
