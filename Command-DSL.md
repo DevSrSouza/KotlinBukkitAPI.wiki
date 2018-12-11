@@ -1,0 +1,184 @@
+In this section we will learn how to make commands much IZI using KotlinBukkitAPI. You can see all the code [here](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt)
+
+Starting with the most basic command DSL, the [simpleCommand](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L23)
+```kotlin
+fun simpleCommand(name: String, vararg aliases: String = arrayOf(),
+                  description: String = "",
+                  plugin: Plugin = KotlinBukkitAPI.INSTANCE,
+                  block: ExecutorBlock) = command(name, plugin)
+```
+
+Sample of usage
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+
+simpleCommand("hello", plugin = MyPlugin.INSTANCE) {
+    sender.sendMessage("world!")
+}
+```
+Okay, this is easy but you maybe ask yourself **HOW**<br>
+And I will try to show you how this works<br>
+First, let take a look at [ExecutorBlock](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L14)
+```kotlin
+typealias ExecutorBlock = Executor<CommandSender>.() -> Unit
+```
+The function receiver is a [Executor](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L72)
+```kotlin
+class Executor<E : CommandSender>(val sender: E,
+                                  val label: String,
+                                  val args: Array<out String>)
+```
+And maybe simpleCommand has much sense to you right now. (if doesn't, maybe help look how [function types](https://kotlinlang.org/docs/reference/lambdas.html) work in Kotlin and maybe [type-safe builders](https://kotlinlang.org/docs/reference/type-safe-builders.html) can help too)
+
+Now let's deepen inside of Executor Block and make a command with arguments
+Simple give diamond command sample
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.item.*
+import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
+
+simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
+    val arg0 = args.getOrNull(0)
+    val arg1 = args.getOrNull(1)
+    val arg2 = whenErrorNull { args.sliceArray(2..args.size) }?.joinToString()
+    if(arg0 != null && arg1 != null && arg2 != null) {
+        val player = Bukkit.getPlayerExact(arg0)
+        if(player != null) {
+            val amount = arg1.toIntOrNull()
+            if (amount != null) {
+                val item = ItemStack(Material.DIAMOND, amount).meta<ItemMeta> {
+                    displayName = +arg2 // the plus operator is from Text utils, he translate '&' code
+                }
+                player.inventory.addItem(item)
+                sender.sendMessage("Item gived to the player ${player.name}")
+            } else {
+                sender.sendMessage("Amount number format")
+            }
+        } else {
+            sender.sendMessage("Player not only")
+        }
+    } else {
+        sender.sendMessage("Usage format: /give [player] [amount] [item name]")
+    }
+}
+```
+[``whenErrorNull {}``](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/utils/ExceptionUtils.kt#L3) if any exception is throwed on this block, he returns null
+
+This looks normal right? but we can do much better removing this ifs with [CommandException](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L19)
+
+------
+
+#### CommandException
+
+```kotlin
+class CommandException(val senderMessage: BaseComponent? = null, val execute: () -> Unit = {})
+```
+This exception is treated by the API. She can receive a message to send the CommandSender and a lambda block that is execute too.
+
+She can help us with remove a ifs from your code
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.item.*
+import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
+
+simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
+    val usageFormat = CommandException("Usage format: /giveDiamond [player] [amount] [item name]".asText())
+    val player = (args.getOrNull(0) ?: throw usageFormat)
+            .let { Bukkit.getPlayerExact(it) } ?: throw CommandException("Player not only".asText())
+    val amount = (args.getOrNull(1) ?: throw usageFormat)
+            .run { toIntOrNull() } ?: throw CommandException("Amount number format")
+    val arg2 = whenErrorNull { args.sliceArray(2..args.size) }?.joinToString() ?: throw  usageFormat
+
+    val item = ItemStack(Material.DIAMOND, amount).meta<ItemMeta> {
+        displayName = +arg2 // the plus operator is from Text utils, he translate '&' code
+    }
+    player.inventory.addItem(item)
+    sender.sendMessage("Item gived to the player ${player.name}")
+}
+```
+Much easy right? the [Elvis Operator](https://kotlinlang.org/docs/reference/null-safety.html#elvis-operator) help a lot
+
+Okay, but this is not the easiest way to work with arguments, KotlinBukkitAPI can help you with that too
+
+------
+
+#### Arguments
+
+In your commands every time we need to use arguments passed by player, and KotlinBukkitAPI can help you with that too.
+
+We already who arguments work without KotlinBukkitAPI and with CommandException is very good. Now we will see the arguments that KotlinBukkitAPI was to help your commands.
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.arguments.*
+import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.item.*
+import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
+
+simpleCommand("give") { // /give [player] [item] [amount] [item name]
+    val usageFormat = "Usage format: /give [player] [item] [amount] [item name]".color(ChatColor.RED)
+
+    val player = player(0, usageFormat, "Player not only".color(ChatColor.RED))
+    val amount = int(2, usageFormat, "Amount number format".color(ChatColor.RED))
+    val name = whenErrorNull { args.sliceArray(3..args.size) }
+            ?.joinToString() ?: throw  CommandException(usageFormat)
+    val item = materialData(1, usageFormat).toItemStack(amount).meta<ItemMeta> {
+        displayName = +name // the plus operator is from Text utils, he translate '&' code
+    }
+
+    player.inventory.addItem(item)
+}
+```
+We just build a great give command with 13 lines. Now we need understand what is happening here.
+
+Starting with [``player(0, usageFormat, "Player not only".color(ChatColor.RED))`` extension](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments/Player.kt#L18)
+```kotlin
+val PLAYER_MISSING_PARAMETER = "Missing player parameter!".color(ChatColor.RED)
+val PLAYER_NOT_ONLINE = "The player specified is not online.".color(ChatColor.RED)
+
+fun Executor<*>.player(
+        index: Int,
+        argMissing: BaseComponent = PLAYER_MISSING_PARAMETER,
+        notOnline: BaseComponent = PLAYER_NOT_ONLINE
+): Player
+```
+As you can see, player is a extension of Executor, with have 3 arguments, which the first parameter is the index in the args array from Executor and the other 2 parameters is message errors.
+
+##### Important things about arguments
+ - Always the arguments will start with the indexes.
+ - Always will be argMissin parameter because we is the parameter when cant find the index on args array.
+ - Always will have default message for you.
+
+Knowing this things, let's look others arguments usage
+[``int(2, usageFormat, "Amount number format".color(ChatColor.RED))``](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments/Primitives.kt#L16)
+```kotlin
+val MISSING_NUMBER_PARAMETER = "Missing a number argument.".color(ChatColor.RED)
+val NUMBER_FORMAT = "The parameter needs only numbers.".color(ChatColor.RED)
+
+fun Executor<*>.int(
+        index: Int,
+        argMissing: BaseComponent = MISSING_NUMBER_PARAMETER,
+        numberFormat: BaseComponent = NUMBER_FORMAT
+): Int
+```
+[``materialData(1, usageFormat)``](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments/Item.kt#L45)
+```kotlin
+val MATERIAL_NOT_FOUND = "The item specified not found.".color(ChatColor.RED)
+val MATERIAL_MISSING_PARAMETER = "Missing item argument.".color(ChatColor.RED)
+val DATA_FORMAT = "The item data need be in number.".color(ChatColor.RED)
+
+fun Executor<*>.materialData(
+        index: Int,
+        argMissing: BaseComponent = MATERIAL_MISSING_PARAMETER,
+        notFound: BaseComponent = MATERIAL_NOT_FOUND,
+        dataFormat: BaseComponent = DATA_FORMAT
+): MaterialData
+```
+As you can see, all arguments need index and has the messages defaults :D
+
+You can see all the already done arguments in this [package](https://github.com/DevSrSouza/KotlinBukkitAPI/tree/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments)
+
+-------
+
+#### "Complex" command
