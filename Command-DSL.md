@@ -30,7 +30,7 @@ class Executor<E : CommandSender>(val sender: E,
 ```
 And maybe simpleCommand has much sense to you right now. (if doesn't, maybe help look how [function types](https://kotlinlang.org/docs/reference/lambdas.html) work in Kotlin and maybe [type-safe builders](https://kotlinlang.org/docs/reference/type-safe-builders.html) can help too)
 
-Now let's deepen inside of Executor Block and make a command with arguments
+Now let's deepen inside of Executor Block and make a command with arguments<br>
 Simple give diamond command sample
 ```kotlin
 import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
@@ -150,7 +150,7 @@ As you can see, player is a extension of Executor, with have 3 arguments, which 
  - Always will be argMissin parameter because we is the parameter when cant find the index on args array.
  - Always will have default message for you.
 
-Knowing this things, let's look others arguments usage
+Knowing this things, let's look others arguments usage<br>
 [``int(2, usageFormat, "Amount number format".color(ChatColor.RED))``](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments/Primitives.kt#L16)
 ```kotlin
 val MISSING_NUMBER_PARAMETER = "Missing a number argument.".color(ChatColor.RED)
