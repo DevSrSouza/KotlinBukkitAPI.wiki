@@ -17,8 +17,9 @@ simpleCommand("hello", plugin = MyPlugin.INSTANCE) {
 }
 ```
 Okay, this is easy but you maybe ask yourself **HOW**<br>
-And I will try to show you how this works<br>
-First, let take a look at [ExecutorBlock](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L14)
+And I will try to show you how this works.
+
+First, let's take a look at [ExecutorBlock](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L14)
 ```kotlin
 typealias ExecutorBlock = Executor<CommandSender>.() -> Unit
 ```
