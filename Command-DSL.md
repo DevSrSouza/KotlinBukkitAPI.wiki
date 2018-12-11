@@ -76,7 +76,7 @@ class CommandException(val senderMessage: BaseComponent? = null, val execute: ()
 ```
 This exception is treated by the API. She can receive a message to send the CommandSender and a lambda block that is execute too.
 
-She can help us with remove a ifs from your code
+She can help us removing a couple ifs from the previous code
 ```kotlin
 import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
 import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
