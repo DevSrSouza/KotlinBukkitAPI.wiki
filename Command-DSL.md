@@ -66,7 +66,7 @@ simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
 ```
 [``whenErrorNull {}``](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/utils/ExceptionUtils.kt#L3) if any exception is throwed on this block, he returns null
 
-This looks normal right? but we can do much better removing this ifs with [CommandException](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L19)
+This looks normal, right? but we can do much better removing this ifs with [CommandException](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L19)
 
 ------
 
@@ -99,7 +99,7 @@ simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
     sender.sendMessage("Item gived to the player ${player.name}")
 }
 ```
-Much easy right? the [Elvis Operator](https://kotlinlang.org/docs/reference/null-safety.html#elvis-operator) help a lot
+Much easy, right? the [Elvis Operator](https://kotlinlang.org/docs/reference/null-safety.html#elvis-operator) help a lot
 
 Okay, but this is not the easiest way to work with arguments, KotlinBukkitAPI can help you with that too
 
@@ -109,7 +109,7 @@ Okay, but this is not the easiest way to work with arguments, KotlinBukkitAPI ca
 
 In your commands every time we need to use arguments passed by player, and KotlinBukkitAPI can help you with that too.
 
-We already who arguments work without KotlinBukkitAPI and with CommandException is very good. Now we will see the arguments that KotlinBukkitAPI was to help your commands.
+We already know who arguments work without KotlinBukkitAPI and with CommandException is very good. Now we will see the arguments that KotlinBukkitAPI was to help your commands.
 ```kotlin
 import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
 import br.com.devsrsouza.kotlinbukkitapi.dsl.command.arguments.*
