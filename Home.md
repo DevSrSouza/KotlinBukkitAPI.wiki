@@ -17,5 +17,4 @@ This wiki contains the following pages:
  - [Time Utils](Time-Utils)
  - Collections
    - [Expiration List](Expiration-List)
-   - [Online Player List](Online-Player-List)
-   - [Online Player Map](Online-Player-Map)
+   - [Online Player Collections](Online-Player-Collections)
