@@ -182,7 +182,36 @@ You can see all the already done arguments in this [package](https://github.com/
 
 ##### Optional NEW
 
-Maybe you want an optional argument and this is impossible because when is missing the index on the args array from the Executor, the argument throw a CommandExeception. Think about this, the API has the optional block for your arguments.
+Maybe you want an optional argument and this is impossible because when is missing the index on the args array from the Executor, the argument throw a CommandExeception. Thinking about this, the API has the optional extension for your arguments.
+
+```kotlin
+inline fun <T> Executor<*>.optional(block: () -> T): T?
+```
+
+Okay, how this works maybe you asking yourself now, I will try explain. The CommandExeception has a boolean property especially for arguments when the args array don't have the specified index, with this, the optional try to capture ONLY CommandExeception and get the property, if is true, he returns null, if is false, he throw again the same exception.
+
+If you don't understand how this works yet, don't worry, is easy to use.
+
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.arguments.*
+import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.item.*
+import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
+
+simpleCommand("give") { // /give [player] [item] [optional: amount]
+    val usageFormat = "Usage format: /give [player] [item] [optional: amount]".color(ChatColor.RED)
+
+    val player = player(0, usageFormat, "Player not only".color(ChatColor.RED))
+    val amount = optional { int(2, numberFormat = "Amount number format".color(ChatColor.RED)) } ?: 1
+    val item = materialData(1, usageFormat).toItemStack(amount)
+
+    player.inventory.addItem(item)
+}
+```
+We can see that is no more needed on optional block the argMissing translation, because he never will be throw to the player, but if the player pass the number and the format is wrong, than a CommandExecepion wil be throwable.
+
+##### Array NEW
 
 -------
 
