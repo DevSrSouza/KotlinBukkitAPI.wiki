@@ -197,7 +197,6 @@ import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
 import br.com.devsrsouza.kotlinbukkitapi.dsl.command.arguments.*
 import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
 import br.com.devsrsouza.kotlinbukkitapi.dsl.item.*
-import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
 
 simpleCommand("give") { // /give [player] [item] [optional: amount]
     val usageFormat = "Usage format: /give [player] [item] [optional: amount]".color(ChatColor.RED)
