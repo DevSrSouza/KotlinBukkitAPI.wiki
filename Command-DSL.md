@@ -180,6 +180,10 @@ As you can see, all arguments need index and has the messages defaults :D
 
 You can see all the already done arguments in this [package](https://github.com/DevSrSouza/KotlinBukkitAPI/tree/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments)
 
+##### Optional NEW
+
+Maybe you want an optional argument and this is impossible because when is missing the index on the args array from the Executor, the argument throw a CommandExeception. Think about this, the API has the optional block for your arguments.
+
 -------
 
 #### "Complex" command
