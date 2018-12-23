@@ -208,7 +208,7 @@ simpleCommand("give") { // /give [player] [item] [optional: amount]
     player.inventory.addItem(item)
 }
 ```
-We can see that is no more needed on optional block the argMissing translation, because he never will be throw to the player, but if the player pass the number and the format is wrong, than a CommandExecepion wil be throwable.
+We can see that is no more needed on optional block the argMissing translation, because he never will be throw to the player, but if the player pass the number and the format is wrong, than a CommandExecepion will be throwable.
 
 ##### Array NEW
 
