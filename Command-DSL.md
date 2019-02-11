@@ -101,7 +101,7 @@ simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
 ```
 Much easy, right? the [Elvis Operator](https://kotlinlang.org/docs/reference/null-safety.html#elvis-operator) help a lot
 
-Now we know the CommandException class, but we can call CommandException with a small method called ``exception``
+Now we know the CommandException class, but we can throw CommandException with a small method called **exception**
 ```kotlin
 simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
     val usageFormat = "Usage format: /giveDiamond [player] [amount] [item name]".asText()
