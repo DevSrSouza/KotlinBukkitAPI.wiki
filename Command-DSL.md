@@ -101,6 +101,24 @@ simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
 ```
 Much easy, right? the [Elvis Operator](https://kotlinlang.org/docs/reference/null-safety.html#elvis-operator) help a lot
 
+Now we know the CommandException class, but we can call CommandException with a small method called ``exception``
+```kotlin
+simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
+    val usageFormat = "Usage format: /giveDiamond [player] [amount] [item name]".asText()
+    val player = (args.getOrNull(0) ?: exception(usageFormat))
+            .let { Bukkit.getPlayerExact(it) } ?: exception("Player not only".asText())
+    val amount = (args.getOrNull(1) ?: exception(usageFormat))
+            .run { toIntOrNull() } ?: exception("Amount number format")
+    val arg2 = whenErrorNull { args.sliceArray(2..args.size) }?.joinToString() ?: exception(usageFormat)
+
+    val item = ItemStack(Material.DIAMOND, amount).meta<ItemMeta> {
+        displayName = +arg2 // the plus operator is from Text utils, he translate '&' code
+    }
+    player.inventory.addItem(item)
+    sender.sendMessage("Item gived to the player ${player.name}")
+}
+```
+
 Okay, but this is not the easiest way to work with arguments, KotlinBukkitAPI can help you with that too
 
 ------
