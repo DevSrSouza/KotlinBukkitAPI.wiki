@@ -70,7 +70,7 @@ simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
                 sender.sendMessage("Amount number format")
             }
         } else {
-            sender.sendMessage("Player not only")
+            sender.sendMessage("Player not online")
         }
     } else {
         sender.sendMessage("Usage format: /give [player] [amount] [item name]")
@@ -118,7 +118,7 @@ Now we know the CommandException class, but we can throw CommandException with a
 simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
     val usageFormat = "Usage format: /giveDiamond [player] [amount] [item name]".asText()
     val player = (args.getOrNull(0) ?: exception(usageFormat))
-            .let { Bukkit.getPlayerExact(it) } ?: exception("Player not only".asText())
+            .let { Bukkit.getPlayerExact(it) } ?: exception("Player not online".asText())
     val amount = (args.getOrNull(1) ?: exception(usageFormat))
             .run { toIntOrNull() } ?: exception("Amount number format")
     val arg2 = whenErrorNull { args.sliceArray(2..args.size) }?.joinToString() ?: exception(usageFormat)
@@ -150,7 +150,7 @@ import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
 simpleCommand("give") { // /give [player] [item] [amount] [item name]
     val usageFormat = "Usage format: /give [player] [item] [amount] [item name]".color(ChatColor.RED)
 
-    val player = player(0, usageFormat, "Player not only".color(ChatColor.RED))
+    val player = player(0, usageFormat, "Player not online".color(ChatColor.RED))
     val amount = int(2, usageFormat, "Amount number format".color(ChatColor.RED))
     val name = runCatching { args.sliceArray(3..args.size) }.getOrNull()
             ?.joinToString() ?: throw  CommandException(usageFormat)
@@ -163,7 +163,7 @@ simpleCommand("give") { // /give [player] [item] [amount] [item name]
 ```
 We just build a great give command with 13 lines. Now we need understand what is happening here.
 
-Starting with [``player(0, usageFormat, "Player not only".color(ChatColor.RED))`` extension](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments/Player.kt#L18)
+Starting with [``player(0, usageFormat, "Player not online".color(ChatColor.RED))`` extension](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments/Player.kt#L18)
 ```kotlin
 val PLAYER_MISSING_PARAMETER = "Missing player parameter!".color(ChatColor.RED)
 val PLAYER_NOT_ONLINE = "The player specified is not online.".color(ChatColor.RED)
@@ -185,7 +185,7 @@ Knowing this things, let's look others arguments usage<br>
 [``int(2, usageFormat, "Amount number format".color(ChatColor.RED))``](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments/Primitives.kt#L16)
 ```kotlin
 val MISSING_NUMBER_PARAMETER = "Missing a number argument.".color(ChatColor.RED)
-val NUMBER_FORMAT = "The parameter needs only numbers.".color(ChatColor.RED)
+val NUMBER_FORMAT = "The parameter needs online numbers.".color(ChatColor.RED)
 
 fun Executor<*>.int(
         index: Int,
@@ -231,7 +231,7 @@ import br.com.devsrsouza.kotlinbukkitapi.dsl.item.*
 simpleCommand("give") { // /give [player] [item] [optional: amount]
     val usageFormat = "Usage format: /give [player] [item] [optional: amount]".color(ChatColor.RED)
 
-    val player = player(0, usageFormat, "Player not only".color(ChatColor.RED))
+    val player = player(0, usageFormat, "Player not online".color(ChatColor.RED))
     val amount = optional { int(2, numberFormat = "Amount number format".color(ChatColor.RED)) } ?: 1
     val item = materialData(1, usageFormat).toItemStack(amount)
 
@@ -261,7 +261,7 @@ simpleCommand("give") { // /give [player] [item] [optional: amount]
         if(sender is Player) {
             val usageFormat = "Usage format: /give [player] [item] [optional: amount]".color(ChatColor.RED)
 
-            val player = player(0, usageFormat, "Player not only".color(ChatColor.RED))
+            val player = player(0, usageFormat, "Player not online".color(ChatColor.RED))
             val amount = optional { int(2, numberFormat = "Amount number format".color(ChatColor.RED)) } ?: 1
             val item = materialData(1, usageFormat).toItemStack(amount)
 
