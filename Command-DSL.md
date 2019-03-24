@@ -266,7 +266,7 @@ simpleCommand("give") { // /give [player] [item] [optional: amount]
             val item = materialData(1, usageFormat).toItemStack(amount)
 
             player.inventory.addItem(item)
-        } else sender.msg("This command can be acessed just in game".color(ChatColor.RED))
+        } else sender.msg("This command can be accessed only in game".color(ChatColor.RED))
     } else sender.msg("You don't have access to this command".color(ChatColor.RED))
 }
 ```
@@ -276,8 +276,72 @@ But and if we need to create a command that has sub commands like
 | Command | Permission | Sender |
 | ---- | --------- | ------ |
 | /home set [name] | home.set | Player |
-| /home tp [name] | home.tp | Player |
+| /home tp/teleport [name] | home.tp | Player |
 | /home remove [name] | home.remove | Player
 | /home config maxhomes [count] | home.config.maxhomes | Player/Console |
 
-Now our simpleCommand doesn't help us too much, right?
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.arguments.*
+import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
+
+simpleCommand("home") {
+    val permissionBase = "home"
+
+    val help = textOf("""
+                /home set [name] -> set a home
+                /home tp/teleport [name] -> teleport to a home
+                /home remove [name] -> remove a home
+                /home config maxhomes [count] -> set max homes perm player
+            """.trimIndent())
+    val noPermission = "You don't have access to this command.".color(ChatColor.RED)
+    val onlyInGame = "This command can be accessed only in game".color(ChatColor.RED)
+
+    fun CommandSender.checkPermission(permission: String) {
+        if (!hasPermission("$permissionBase.$permission"))
+            exception(noPermission)
+    }
+
+    val player = sender as? Player
+
+    val arg0 = string(0, help).toLowerCase()
+
+    when(arg0) {
+        "set" -> {
+            sender.checkPermission("set")
+            if(player != null) {
+                val name = string(1, "Missing home name parameter".color(ChatColor.RED))
+                // SET the home here
+            } else sender.msg(onlyInGame)
+        }
+        "tp", "teleport" -> {
+            sender.checkPermission("tp")
+            if(player != null) {
+                val name = string(1, "Missing home name parameter".color(ChatColor.RED))
+                // teleport to home here
+            } else sender.msg(onlyInGame)
+        }
+        "remove" -> {
+            sender.checkPermission("set")
+            if(player != null) {
+                val name = string(1, "Missing home name parameter".color(ChatColor.RED))
+                // remove the home here
+            } else sender.msg(onlyInGame)
+        }
+        "config" -> {
+            val arg1 = string(1, help).toLowerCase()
+            when(arg1) {
+                "maxhomes" -> {
+                    sender.checkPermission("config.maxhomes")
+                    val maxHomes = int(2, "Missing max homes parameter".color(ChatColor.RED))
+                    // set the max homes configuration here
+                }
+                else -> exception(help)
+            }
+        }
+        else -> exception(help)
+    }
+}
+```
+
+Now our simpleCommand don't help us too much, right?
