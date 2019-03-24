@@ -246,9 +246,9 @@ We can see that is no more needed on optional block the argMissing translation, 
 
 #### "Complex" command
 
-Now we have learn the ``simpleCommand`` we need to do a step forward in the API.
+Now that we have learnt the ``simpleCommand`` we need to do a step forward in the API.
 
-Your commands create until now don't check if is a Player send the command or if the sender has permission to use command(we don't add a permission to the commands), with simpleCommand do this things will add 2 new ifs to your code like this
+Until now, your command won't check if the sender is a Player or if the sender has enough permission to perform the command (we haven't added a permission to the command), with simpleCommand you will need to add 2 if statments to your code, like this:
 
 ```kotlin
 import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
@@ -271,7 +271,7 @@ simpleCommand("give") { // /give [player] [item] [optional: amount]
 }
 ```
 
-But and if we need to create a command that has sub commands like
+But how can we create a command with subcommands in it, like the one below?
 
 | Command | Permission | Sender |
 | ---- | --------- | ------ |
@@ -344,4 +344,4 @@ simpleCommand("home") {
 }
 ```
 
-Now our simpleCommand don't help us too much, right?
+The simpleCommand won't help us too much, right?
