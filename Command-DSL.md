@@ -2,7 +2,7 @@ In this section we will learn how to make commands much IZI using KotlinBukkitAP
 
 Starting with the most basic command DSL, the [simpleCommand](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L23)
 ```kotlin
-fun simpleCommand(name: String, vararg aliases: String = arrayOf(),
+fun Plugin.simpleCommand(name: String, vararg aliases: String = arrayOf(),
                   description: String = "",
                   plugin: Plugin = KotlinBukkitAPI.INSTANCE,
                   block: ExecutorBlock) = command(name, plugin)
@@ -12,10 +12,23 @@ Sample of usage
 ```kotlin
 import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
 
-simpleCommand("hello", plugin = MyPlugin.INSTANCE) {
+simpleCommand("hello") {
     sender.sendMessage("world!")
 }
 ```
+
+"I try it and doesn't work", simpleCommand like other things in the API need your plugin instance to be register and in this page we'll not use the instance every single time and I courage you to use the simpleCommand in a extension function of your plugin.
+
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+
+fun YourPluginMain.registerCommands() {
+    simpleCommand("hello") {
+        sender.sendMessage("world!")
+    }
+}
+```
+
 Okay, this is easy but you maybe ask yourself **HOW**<br>
 And I will try to show you how this works.
 
@@ -42,7 +55,7 @@ import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
 simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
     val arg0 = args.getOrNull(0)
     val arg1 = args.getOrNull(1)
-    val arg2 = whenErrorNull { args.sliceArray(2..args.size) }?.joinToString()
+    val arg2 = runCatching { args.sliceArray(2..args.size) }.getOrNull()?.joinToString()
     if(arg0 != null && arg1 != null && arg2 != null) {
         val player = Bukkit.getPlayerExact(arg0)
         if(player != null) {
@@ -64,7 +77,6 @@ simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
     }
 }
 ```
-[``whenErrorNull {}``](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/utils/ExceptionUtils.kt#L3) if any exception is throwed on this block, he returns null
 
 This looks normal, right? but we can do much better removing this ifs with [CommandException](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L19)
 
@@ -87,10 +99,10 @@ import br.com.devsrsouza.kotlinbukkitapi.utils.whenErrorNull
 simpleCommand("giveDiamond") { // /giveDiamond [player] [amount] [item name]
     val usageFormat = CommandException("Usage format: /giveDiamond [player] [amount] [item name]".asText())
     val player = (args.getOrNull(0) ?: throw usageFormat)
-            .let { Bukkit.getPlayerExact(it) } ?: throw CommandException("Player not only".asText())
+            .let { Bukkit.getPlayerExact(it) } ?: throw CommandException("Player not online".asText())
     val amount = (args.getOrNull(1) ?: throw usageFormat)
             .run { toIntOrNull() } ?: throw CommandException("Amount number format")
-    val arg2 = whenErrorNull { args.sliceArray(2..args.size) }?.joinToString() ?: throw  usageFormat
+    val arg2 = runCatching { args.sliceArray(2..args.size) }.getOrNull()?.joinToString() ?: throw  usageFormat
 
     val item = ItemStack(Material.DIAMOND, amount).meta<ItemMeta> {
         displayName = +arg2 // the plus operator is from Text utils, he translate '&' code
@@ -140,7 +152,7 @@ simpleCommand("give") { // /give [player] [item] [amount] [item name]
 
     val player = player(0, usageFormat, "Player not only".color(ChatColor.RED))
     val amount = int(2, usageFormat, "Amount number format".color(ChatColor.RED))
-    val name = whenErrorNull { args.sliceArray(3..args.size) }
+    val name = runCatching { args.sliceArray(3..args.size) }.getOrNull()
             ?.joinToString() ?: throw  CommandException(usageFormat)
     val item = materialData(1, usageFormat).toItemStack(amount).meta<ItemMeta> {
         displayName = +name // the plus operator is from Text utils, he translate '&' code
@@ -233,3 +245,39 @@ We can see that is no more needed on optional block the argMissing translation, 
 -------
 
 #### "Complex" command
+
+Now we have learn the ``simpleCommand`` we need to do a step forward in the API.
+
+Your commands create until now don't check if is a Player send the command or if the sender has permission to use command(we don't add a permission to the commands), with simpleCommand do this things will add 2 new ifs to your code like this
+
+```kotlin
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.command.arguments.*
+import br.com.devsrsouza.kotlinbukkitapi.extensions.text.*
+import br.com.devsrsouza.kotlinbukkitapi.dsl.item.*
+
+simpleCommand("give") { // /give [player] [item] [optional: amount]
+    if (sender.hasPermission("yourplugin.cmd.give") {
+        if(sender is Player) {
+            val usageFormat = "Usage format: /give [player] [item] [optional: amount]".color(ChatColor.RED)
+
+            val player = player(0, usageFormat, "Player not only".color(ChatColor.RED))
+            val amount = optional { int(2, numberFormat = "Amount number format".color(ChatColor.RED)) } ?: 1
+            val item = materialData(1, usageFormat).toItemStack(amount)
+
+            player.inventory.addItem(item)
+        } else sender.msg("This command can be acessed just in game".color(ChatColor.RED))
+    } else sender.msg("You don't have access to this command".color(ChatColor.RED))
+}
+```
+
+But and if we need to create a command that has sub commands like
+
+| Command | Permission | Sender |
+| ---- | --------- | ------ |
+| /home set [name] | home.set | Player |
+| /home tp [name] | home.tp | Player |
+| /home remove [name] | home.remove | Player
+| /home config maxhomes [count] | home.config.maxhomes | Player/Console |
+
+Now our simpleCommand doesn't help us too much, right?
