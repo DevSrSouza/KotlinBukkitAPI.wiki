@@ -345,3 +345,5 @@ simpleCommand("home") {
 ```
 
 The simpleCommand won't help us too much, right?
+
+Now I introduce you the ``command`` dsl, the "Complex" command
