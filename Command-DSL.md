@@ -82,7 +82,7 @@ fun command(
 
 First we will know how to use it, before you jump into the structure from CommandDSL class.
 
-``fun executor(block: ExecutorBlock)``
+``fun executor(block: ExecutorBlock)`` is the same lambda from _simpleCommand_, with this in mind, you can use `fail` and `arguments`.
 
 Usage:
 
