@@ -68,3 +68,112 @@ myPlugin.simpleCommand("tp") {
 ## Command DSL
 
 **Simple Commmand DSL vs Command DSL**: Command DSL has sub commands, support for permission, permission message, tab complete and much more.
+
+```kotlin
+typealias CommandBuilderBlock = CommandDSL.() -> Unit
+
+fun command(
+        name: String,
+        vararg aliases: String = arrayOf(),
+        plugin: Plugin,
+        block: CommandBuilderBlock
+): CommandDSL
+```
+
+First we will know how to use it, before you jump into the structure from CommandDSL class.
+
+``fun executor(block: ExecutorBlock)``
+
+Usage:
+
+```kotlin
+myPlugin.command("playersonline") {
+  aliases = listOf("online")
+
+  permission = "myplugin.cmd.playersonline"
+  permissionMessage = "You don't have permission to use this command"
+
+  executor {
+    val onlinePlayerNames = onlinePlayers().map { it.name }.joinToString()
+
+    sender.msg("&aPlayers online: &e$onlinePlayerNames".translateColor())
+  }
+}
+```
+
+---------
+
+#### Commands just for Player
+
+```kotlin
+typealias ExecutorPlayerBlock = Executor<Player>.() -> Unit
+
+fun executorPlayer(block: ExecutorPlayerBlock)
+```
+
+Usage:
+
+```kotlin
+myPlugin.command("spawn") {
+  permission = "myplugin.cmd.spawn"
+  permissionMessage = "You don't have permission to use this command"
+  onlyInGameMessage = "This command can be run just in game"
+
+  executorPlayer {
+    sender.teleport(spawnLovation)
+    sender.msg("Teleported to the server spawn")
+  }
+}
+```
+
+`onlyInGameMessage`: When a command just have `executorPlayer` this message will be sent to the console when try to use the command.
+
+If the command has `executorPlayer` and `executor`, the `executorPlayer` will be usage to Player and `executor` when is not a Player (console)
+
+------
+
+#### Sub commands
+
+```kotlin
+myPlugin.command("myplugin") {
+  permission = "myplugin.cmd"
+  permissionMessage = "You don't have permission to use this command"
+  onlyInGameMessage = "This command can be run just in game"
+
+  executor {
+    sender.msg("use: /myplugin help")
+  }
+  
+  command("help") {
+    executor {
+      sender.msg("""
+        /myplugin help
+        /myplugin version
+        /myplugin reload config
+        /myplugin reload messages
+      """)
+    }
+  }
+  command("version") {
+    executor {
+      sender.msg("Version 1.0.0")
+    }
+  }
+  command("reload") {
+    command("config") {
+      executor {
+        MyConfig.reloadConfig()
+        sender.msg("Config reloaded")
+      }
+    }
+    command("messages") {
+      executor {
+        MyConfig.reloadMessages()
+        sender.msg("Messages reloaded")
+      }
+    }
+  }
+}
+```
+
+The KotlinBukkitAPI auto generate Tab complete for you based on sub commands, all sub command has the same Permission message and Only in game message from the root command.
