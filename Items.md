@@ -24,14 +24,16 @@ fun Material.asItemStack(
         amount: Int = 1,
         data: Short = 0,
         meta: ItemMeta.() -> Unit = {}
-)
+): ItemStack
 
 //usage
 val item = Material.DIAMOND.asItemStack()
 ```
 
+--------
+
 ```kotlin
-fun Material.asMaterialData(data: Byte = 0)
+fun Material.asMaterialData(data: Byte = 0): MaterialData
 
 //usage
 val materialData = Material.WOOL.asMaterialData(5)
