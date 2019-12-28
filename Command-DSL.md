@@ -31,3 +31,36 @@ myPlugin.simpleCommand("hello") {
   sender.msg("world")
 }
 ```
+
+----------
+
+#### [Command Fail](Command-Fail)
+
+```kotlin
+myPlugin.simpleCommand("warp") {
+  val player = sender as? Player ?: fail("Please, use this command just in game")
+  val arg0 = args.getOrNull(0) ?: fail("Please add the warp name")
+  val warp = warpManager.findWarp(arg0) ?: fail("This warp was not found")
+
+  warp.teleport(player)
+}
+```
+
+--------
+
+#### [Command Arguments](Command-Arguments)
+myPlugin.simpleCommand("tp") {
+  val player = sender as? Player ?: fail("Please, use this command just in game")
+
+  val target = player(
+      0,
+      "Is missing the Player argument".color(ChatColor.RED),
+      "This player is not online".color(ChatColor.RED)
+  )
+
+  player.teleport(target)
+}
+
+## Command DSL
+
+*Simple Commmand DSL vs Command DSL*: Command DSL has subcommands and support por permission, permission message, tab complete and much more.
