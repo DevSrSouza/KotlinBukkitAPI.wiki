@@ -32,7 +32,7 @@ myPlugin.simpleCommand("hello") {
 }
 ```
 
-To be clear, to command are auto registered.
+The commands are auto registered.
 
 ----------
 
