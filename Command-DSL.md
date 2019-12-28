@@ -63,4 +63,4 @@ myPlugin.simpleCommand("tp") {
 
 ## Command DSL
 
-*Simple Commmand DSL vs Command DSL*: Command DSL has subcommands and support por permission, permission message, tab complete and much more.
+**Simple Commmand DSL vs Command DSL**: Command DSL has subcommands and support por permission, permission message, tab complete and much more.
