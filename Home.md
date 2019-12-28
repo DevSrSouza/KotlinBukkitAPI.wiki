@@ -10,11 +10,8 @@ This wiki contains the following topics:
  - [Getting Started](Getting-Started)
  - [Items extensions](Items)
  - [Command DSL](Command-DSL)
-   - Arguments
-     - [Primitives](Command-Argument-Primitives)
-     - [Item](Command-Argument-Item)
-     - [Player](Command-Argument-Player)
-     - [World](Command-Argument-World)
+   - [Command Arguments](Command-Arguments)
+   - [Command Fail](Command-Fail)
  - [Event DSL](Event-DSL)
  - [Menu DSL](Menu-DSL)
  - [Configuration](Configuration)
