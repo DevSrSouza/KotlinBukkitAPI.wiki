@@ -32,6 +32,8 @@ myPlugin.simpleCommand("hello") {
 }
 ```
 
+To be clear, to command are auto registered.
+
 ----------
 
 #### [Command Fail](Command-Fail)
