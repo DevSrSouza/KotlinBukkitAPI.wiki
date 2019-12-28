@@ -176,4 +176,5 @@ myPlugin.command("myplugin") {
 }
 ```
 
-The KotlinBukkitAPI auto generate Tab complete for you based on sub commands, all sub command has the same Permission message and Only in game message from the root command.
+- The KotlinBukkitAPI auto generate Tab complete for you based on sub commands
+- All sub command has the same Permission message and Only in game message from the root command.
