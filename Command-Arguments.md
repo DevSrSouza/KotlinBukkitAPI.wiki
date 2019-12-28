@@ -16,7 +16,7 @@ fun Executor<*>.playerOrNull(
 
 ### Optional
 
-All arguments are required to player add in the command, if the Player/Sender does not add the argument, the command will [fail](Command-Fail) send the `argMissing` message to the Player/Sender.
+All arguments are required to player add in the command, if the Player/Sender does not add the argument, the command will [fail](Command-Fail) sending the `argMissing` message to the Player/Sender.
 
 ### Array
 
