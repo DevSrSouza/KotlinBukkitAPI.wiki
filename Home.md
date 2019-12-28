@@ -25,6 +25,7 @@ This wiki contains the following topics:
  - [Coroutines and Skedule](Coroutines-and-Skedule)
  - [BungeeCord](BungeeCord)
  - [Time Utils](Time-Utils)
+ - [Plugins extension (plugins module)](Plugins-Module)
 
 Project Extensions
 
