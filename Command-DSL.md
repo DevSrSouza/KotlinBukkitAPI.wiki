@@ -49,6 +49,7 @@ myPlugin.simpleCommand("warp") {
 --------
 
 #### [Command Arguments](Command-Arguments)
+```kotlin
 myPlugin.simpleCommand("tp") {
   val player = sender as? Player ?: fail("Please, use this command just in game")
 
@@ -60,6 +61,7 @@ myPlugin.simpleCommand("tp") {
 
   player.teleport(target)
 }
+```
 
 ## Command DSL
 
