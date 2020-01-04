@@ -1,8 +1,8 @@
 ## What is Arguments
 
-Arguments is an extension function for [Executor](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L64) that add some parser to the arguments passed by the Player/Sender in the command.
+Arguments is an extension function for [Executor](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/CommandDSL.kt#L64) that parsers the arguments passed by the Player/Console in the command.
 
-Important you read first [Command Fail](Command-Fail) because the Arguments Extensions works with them.
+It's important you read [Command Fail](Command-Fail) first because the Arguments Extensions works with it.
 
 ```kotlin
 val PLAYER_MISSING_PARAMETER = "Missing player parameter!".color(ChatColor.RED)
@@ -15,9 +15,21 @@ fun Executor<*>.playerOrNull(
 ```
 
 - `index` is argument position that the player should inform (start in zero, like `args` array)
-- `argMissing` is the message to send the Player/Sender if the argument was not informed.
+- `argMissing` is the message to send the Player/Console if the argument was not informed.
 
 ## Usage
+
+```kotlin
+myPlugin.simpleCommand("isOnline") {
+  val target: Player? = playerOrNull(index = 0)
+
+  if(target != null) {
+    sender.msg("This player is online")
+  } else {
+    sender.msg("This player is offline")
+  }
+}
+```
 
 ### Optional
 
@@ -49,6 +61,9 @@ myPlugin.simpleCommand("welcome") {
 ```
 
 ```kotlin
+val PLAYER_MISSING_PARAMETER = "Missing player parameter!".color(ChatColor.RED)
+val PLAYER_NOT_ONLINE = "The player specified is not online.".color(ChatColor.RED)
+
 fun Executor<*>.player(
         index: Int,
         argMissing: BaseComponent = PLAYER_MISSING_PARAMETER,
