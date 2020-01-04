@@ -80,7 +80,7 @@ fun command(
 ): CommandDSL
 ```
 
-First we will know how to use it, before you jump into the structure from CommandDSL class.
+First I will show how to use it, before we jump into the structure from CommandDSL class.
 
 ``fun executor(block: ExecutorBlock)`` is the same lambda from _simpleCommand_, with this in mind, you can use `fail` and `arguments`.
 
@@ -178,3 +178,8 @@ myPlugin.command("myplugin") {
 
 - The KotlinBukkitAPI auto generate Tab complete for you based on sub commands
 - All sub command has the same Permission message and Only in game message from the root command.
+
+#### More about commands:
+- [Command Fail](Command-Fail)
+- [Command Arguments](Command-Arguments)
+- [Advanced Command](Advanced-Command)
