@@ -12,7 +12,7 @@ myPlugin.simpleCommand("warp") {
 
 ### How it works
 
-The `fail` extension throws an exception called `[CommandFailException](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/Fail.kt#L6)` that is catch by the Command framework. This means that when you call `fail` will block your code, but the Exception will be treated by the CommandDSL sending message to the Player if was one to send.
+The `fail` extension throws an exception called [`CommandFailException`](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/Fail.kt#L6) that is catch by the Command framework. This means that when you call `fail` will block your code, but the Exception will be treated by the CommandDSL sending message to the Player if was one to send.
 
 ### Where it can help you
 
