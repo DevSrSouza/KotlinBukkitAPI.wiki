@@ -60,6 +60,8 @@ myPlugin.simpleCommand("welcome") {
 }
 ```
 
+----------
+
 ```kotlin
 val PLAYER_MISSING_PARAMETER = "Missing player parameter!".color(ChatColor.RED)
 val PLAYER_NOT_ONLINE = "The player specified is not online.".color(ChatColor.RED)
