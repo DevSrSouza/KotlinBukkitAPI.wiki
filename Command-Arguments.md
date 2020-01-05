@@ -110,8 +110,9 @@ inline fun <T> Executor<*>.optional(block: () -> T): T?
 
 **Example**
 
-This command will send the message `Welcome to my server!!` to the Sender or to a Player if he adds
+This command will send the message `Welcome to my server!!` to the Sender or to a Player if he is provided.
 ```kotlin
+// welcome [optional:PLAYER_NAME]
 myPlugin.simpleCommand("welcome") {
   val target: Player? = optional {
     player(index = 0, notOnline = "This player is not online".color(ChatColor.RED))
