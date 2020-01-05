@@ -30,7 +30,7 @@ myPlugin.simpleCommand("createClan") {
 
 ## More useful Arguments
 
-#### Player
+**Player**
 
 ```kotlin
 val PLAYER_MISSING_PARAMETER = "Missing a player argument!".color(ChatColor.RED)
@@ -66,7 +66,7 @@ myPlugin.simpleCommand("isOnline") {
 
 ------
 
-#### Int
+**Int**
 
 ```kotlin
 val MISSING_NUMBER_PARAMETER = "Missing a number argument.".color(ChatColor.RED)
