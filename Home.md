@@ -10,7 +10,7 @@ This wiki contains the following topics:
  - [Command DSL](Command-DSL)
    - [Command Fail](Command-Fail)
    - [Command Arguments](Command-Arguments)
- - [Event DSL](Event-DSL)
+ - [Event as a lambda](Event-as-a-lambda)
  - [Menu DSL](Menu-DSL)
  - [Configuration](Configuration)
  - [Text Components(Spigot)](Spigot-Text-Components)
