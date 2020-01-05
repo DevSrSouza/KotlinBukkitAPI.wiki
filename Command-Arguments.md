@@ -64,6 +64,8 @@ myPlugin.simpleCommand("isOnline") {
 }
 ```
 
+------
+
 #### Int
 
 ```kotlin
