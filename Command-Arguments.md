@@ -30,7 +30,7 @@ myPlugin.simpleCommand("createClan") {
 
 ## More useful Arguments
 
-**Player**
+### Player
 
 ```kotlin
 val PLAYER_MISSING_PARAMETER = "Missing a player argument!".color(ChatColor.RED)
@@ -66,7 +66,7 @@ myPlugin.simpleCommand("isOnline") {
 
 ------
 
-**Int**
+### Int
 
 ```kotlin
 val MISSING_NUMBER_PARAMETER = "Missing a number argument.".color(ChatColor.RED)
@@ -98,7 +98,39 @@ myPlugin.simpleCommand("giveDiamond") {
 ```
 Documentation for `item(Material.DIAMOND, amount = amount)` can be found [here](https://github.com/DevSrSouza/KotlinBukkitAPI/wiki/Items#item-builder).
 
-### Optional
+
+### List of arguments
+
+All arguments can be found on [command/arguments](https://github.com/DevSrSouza/KotlinBukkitAPI/tree/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments) folder.
+
+But here is a list of all extension provided by KotlinBukkitAPI:
+
+*IMPORTANT*: All arguments parser have a default message.
+
+- `string(index: Int,argMissing: BaseComponent): String`
+- `text(startIndex: Int, endIndex: Int = args.size, separator: String = " ", argMissing: BaseComponent): String`
+- `booleanOrNull(index: Int, argMissing: BaseComponent, trueCases: Array<String>, falseCases: Array<String>): Boolean?`
+- `boolean(index: Int,argMissing: BaseComponent,booleanFormat: BaseComponent,trueCases: Array<String>,falseCases: Array<String>): Boolean`
+- `intOrNull(index: Int,argMissing: BaseComponent): Int?`
+- `int(index: Int,argMissing: BaseComponent,numberFormat: BaseComponent): Int`
+- `doubleOrNull(index: Int,argMissing: BaseComponent): Double?`
+- `double(index: Int,argMissing: BaseComponent,numberFormat: BaseComponent): Double`
+- `playerOrNull(index: Int,argMissing: BaseComponent): Player?`
+- `player(index: Int,argMissing: BaseComponent,notOnline: BaseComponent): Player`
+- `offlinePlayer(index: Int,argMissing: BaseComponent): OfflinePlayer`
+- `gameModeOrNull(index: Int,argMissing: BaseComponent): GameMode?`
+- `gameMode(index: Int,argMissing: BaseComponent,notFound: BaseComponent): GameMode`
+- `materialOrNull(index: Int,argMissing: BaseComponent): Material?`
+- `material(index: Int,argMissing: BaseComponent,notFound: BaseComponent): Material`
+- `materialDataOrNull(index: Int,argMissing: BaseComponent,dataFormat: BaseComponent): MaterialData?`
+- `materialData(index: Int,argMissing: BaseComponent,notFound: BaseComponent,dataFormat: BaseComponent): MaterialData`
+- `worldOrNull(index: Int,argMissing: BaseComponent): World?`
+- `world(index: Int,argMissing: BaseComponent,notFound: BaseComponent): World`
+- `coordinate(xIndex: Int, yIndex: Int, zIndex: Int, world: World,argMissing: BaseComponent,numberFormat: BaseComponent): Location`
+- `<T : Enum<T>> enumOrNull(index: Int,argMissing: BaseComponent,additionalNames: Map<String, T>): T?`
+- `<T : Enum<T>> enum(index: Int,argMissing: BaseComponent,notFound: BaseComponent,additionalNames: Map<String, T>): T`
+
+## Optional Arguments
 
 All arguments are required to player add in the command, if the Player/Sender does not add the argument, the command will [fail](Command-Fail) sending the `argMissing` message to the Player/Sender.
 
@@ -128,12 +160,8 @@ myPlugin.simpleCommand("welcome") {
 }
 ```
 
-### Array
+## Array Arguments
 
 ## Build your own
 
 ## TabComplete
-
-## Arguments List
-
-All arguments can be found on [command/arguments](https://github.com/DevSrSouza/KotlinBukkitAPI/tree/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/command/arguments) folder.
