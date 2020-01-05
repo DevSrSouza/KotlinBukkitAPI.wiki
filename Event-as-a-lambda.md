@@ -14,7 +14,7 @@ pluginManager.registerEvents(MyClassListener())
 
 ## With KotlinBukkitAPI
 
-*Is auto registered
+*The events is auto registered
 
 ```kotlin
 // MyClassListener : Listener
