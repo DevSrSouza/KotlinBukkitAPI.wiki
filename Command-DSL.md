@@ -24,7 +24,7 @@ class Executor<E : CommandSender>(
 )
 ```
 
-Usage
+**Example**
 
 ```kotlin
 myPlugin.simpleCommand("hello") {
@@ -84,7 +84,7 @@ First I will show how to use it, before we jump into the structure from CommandD
 
 ``fun executor(block: ExecutorBlock)`` is the same lambda from _simpleCommand_, with this in mind, you can use `fail` and `arguments`.
 
-Usage:
+**Example**
 
 ```kotlin
 myPlugin.command("playersonline") {
@@ -111,7 +111,7 @@ typealias ExecutorPlayerBlock = Executor<Player>.() -> Unit
 fun executorPlayer(block: ExecutorPlayerBlock)
 ```
 
-Usage:
+**Example**
 
 ```kotlin
 myPlugin.command("spawn") {
