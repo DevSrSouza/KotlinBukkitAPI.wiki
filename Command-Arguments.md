@@ -28,9 +28,9 @@ myPlugin.simpleCommand("createClan") {
 }
 ```
 
-### More useful Arguments
+## More useful Arguments
 
-##### Player
+#### Player
 
 ```kotlin
 val PLAYER_MISSING_PARAMETER = "Missing a player argument!".color(ChatColor.RED)
@@ -64,7 +64,7 @@ myPlugin.simpleCommand("isOnline") {
 }
 ```
 
-###### Int
+#### Int
 
 ```kotlin
 val MISSING_NUMBER_PARAMETER = "Missing a number argument.".color(ChatColor.RED)
@@ -106,7 +106,7 @@ Because of that, we have the `optional` extension for handle when we want an opt
 inline fun <T> Executor<*>.optional(block: () -> T): T?
 ```
 
-Usage
+**Example**
 
 This command will send the message `Welcome to my server!!` to the Sender or to a Player if he adds
 ```kotlin
@@ -123,19 +123,6 @@ myPlugin.simpleCommand("welcome") {
     sender.msg(message)
   }
 }
-```
-
-----------
-
-```kotlin
-val PLAYER_MISSING_PARAMETER = "Missing player parameter!".color(ChatColor.RED)
-val PLAYER_NOT_ONLINE = "The player specified is not online.".color(ChatColor.RED)
-
-fun Executor<*>.player(
-        index: Int,
-        argMissing: BaseComponent = PLAYER_MISSING_PARAMETER,
-        notOnline: BaseComponent = PLAYER_NOT_ONLINE
-): Player = playerOrNull(index, argMissing) ?: fail(notOnline)
 ```
 
 ### Array
