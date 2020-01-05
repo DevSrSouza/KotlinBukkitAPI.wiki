@@ -160,7 +160,42 @@ myPlugin.simpleCommand("welcome") {
 }
 ```
 
-## Array Arguments
+## Arguments Array
+
+And if you want a list of Players or any other type of argument in the command, you can use the `array` extension for that. The extension returns an Array of the type of the argument that you use in the lambda block.
+
+```kotlin
+fun <T> Executor<*>.array(
+        startIndex: Int,
+        endIndex: Int,
+        usageIndexPerArgument: Int = 1,
+        block: (index: Int) -> T
+): Array<T>
+```
+
+**Example**
+
+```kotlin
+// /moneyGive MONEY_AMOUNT PLAYER_1 PLAYER_2 PLAYER_3 ... PLAYER_N
+myPlugin.simpleCommand("moneyGive") {
+    val moneyAmount: Double = double(0)
+    val players: Array<OfflinePlayer> = array(1, args.size) {
+        offlinePlayer(0)
+    }
+
+    // filter only players that has account (for saffety)
+    val playersWithAccount = players.map { vaultEconomy.hasAccount(it) }
+
+    // add the money to the players that has account using Vault API
+    for(player in playersWithAccount) {
+        vaultEconomy.depositPlayer(player, moneyAmount)
+    }
+
+    // Generating a String with the Players that receive the money using Kotlin joinToString extension
+    val playersName = playersWithAccount.map { it.name }.joinToString()
+    sender.msg("You deposit $moneyAmount in the players account: $playersName")
+}
+```
 
 ## Build your own
 
