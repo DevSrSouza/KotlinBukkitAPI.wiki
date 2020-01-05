@@ -69,3 +69,4 @@ class MyListenerClass(override val plugin: MyPlugin) : KListener<MyPlugin> {
 }
 ```
 
+You can find the implementation and more of Event extensions [here](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/extensions/ExEvent.kt)
