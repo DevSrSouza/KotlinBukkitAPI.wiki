@@ -32,7 +32,7 @@ myPlugin.simpleCommand("hello") {
 }
 ```
 
-The commands are auto registered.
+**IMPORTANT**: The commands are auto registered by KotlinBukkitAPI.
 
 ----------
 
