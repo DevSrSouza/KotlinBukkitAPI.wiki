@@ -110,25 +110,25 @@ But here is a list of all extension provided by KotlinBukkitAPI:
 - `string(index: Int,argMissing: BaseComponent): String`
 - `text(startIndex: Int, endIndex: Int = args.size, separator: String = " ", argMissing: BaseComponent): String`
 - `booleanOrNull(index: Int, argMissing: BaseComponent, trueCases: Array<String>, falseCases: Array<String>): Boolean?`
-- `boolean(index: Int,argMissing: BaseComponent,booleanFormat: BaseComponent,trueCases: Array<String>,falseCases: Array<String>): Boolean`
-- `intOrNull(index: Int,argMissing: BaseComponent): Int?`
-- `int(index: Int,argMissing: BaseComponent,numberFormat: BaseComponent): Int`
-- `doubleOrNull(index: Int,argMissing: BaseComponent): Double?`
-- `double(index: Int,argMissing: BaseComponent,numberFormat: BaseComponent): Double`
-- `playerOrNull(index: Int,argMissing: BaseComponent): Player?`
-- `player(index: Int,argMissing: BaseComponent,notOnline: BaseComponent): Player`
-- `offlinePlayer(index: Int,argMissing: BaseComponent): OfflinePlayer`
-- `gameModeOrNull(index: Int,argMissing: BaseComponent): GameMode?`
-- `gameMode(index: Int,argMissing: BaseComponent,notFound: BaseComponent): GameMode`
-- `materialOrNull(index: Int,argMissing: BaseComponent): Material?`
-- `material(index: Int,argMissing: BaseComponent,notFound: BaseComponent): Material`
-- `materialDataOrNull(index: Int,argMissing: BaseComponent,dataFormat: BaseComponent): MaterialData?`
-- `materialData(index: Int,argMissing: BaseComponent,notFound: BaseComponent,dataFormat: BaseComponent): MaterialData`
-- `worldOrNull(index: Int,argMissing: BaseComponent): World?`
-- `world(index: Int,argMissing: BaseComponent,notFound: BaseComponent): World`
-- `coordinate(xIndex: Int, yIndex: Int, zIndex: Int, world: World,argMissing: BaseComponent,numberFormat: BaseComponent): Location`
-- `<T : Enum<T>> enumOrNull(index: Int,argMissing: BaseComponent,additionalNames: Map<String, T>): T?`
-- `<T : Enum<T>> enum(index: Int,argMissing: BaseComponent,notFound: BaseComponent,additionalNames: Map<String, T>): T`
+- `boolean(index: Int, argMissing: BaseComponent, booleanFormat: BaseComponent, trueCases: Array<String>, falseCases: Array<String>): Boolean`
+- `intOrNull(index: Int, argMissing: BaseComponent): Int?`
+- `int(index: Int, argMissing: BaseComponent, numberFormat: BaseComponent): Int`
+- `doubleOrNull(index: Int, argMissing: BaseComponent): Double?`
+- `double(index: Int, argMissing: BaseComponent, numberFormat: BaseComponent): Double`
+- `playerOrNull(index: Int, argMissing: BaseComponent): Player?`
+- `player(index: Int, argMissing: BaseComponent, notOnline: BaseComponent): Player`
+- `offlinePlayer(index: Int, argMissing: BaseComponent): OfflinePlayer`
+- `gameModeOrNull(index: Int, argMissing: BaseComponent): GameMode?`
+- `gameMode(index: Int, argMissing: BaseComponent, notFound: BaseComponent): GameMode`
+- `materialOrNull(index: Int, argMissing: BaseComponent): Material?`
+- `material(index: Int, argMissing: BaseComponent, notFound: BaseComponent): Material`
+- `materialDataOrNull(index: Int, argMissing: BaseComponent, dataFormat: BaseComponent): MaterialData?`
+- `materialData(index: Int, argMissing: BaseComponent, notFound: BaseComponent, dataFormat: BaseComponent): MaterialData`
+- `worldOrNull(index: Int, argMissing: BaseComponent): World?`
+- `world(index: Int, argMissing: BaseComponent, notFound: BaseComponent): World`
+- `coordinate(xIndex: Int, yIndex: Int, zIndex: Int, world: World, argMissing: BaseComponent, numberFormat: BaseComponent): Location`
+- `<T : Enum<T>> enumOrNull(index: Int, argMissing: BaseComponent, additionalNames: Map<String, T>): T?`
+- `<T : Enum<T>> enum(index: Int, argMissing: BaseComponent, notFound: BaseComponent, additionalNames: Map<String, T>): T`
 
 ## Optional Arguments
 
