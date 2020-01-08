@@ -199,4 +199,68 @@ myPlugin.simpleCommand("moneyGive") {
 
 ## Build your own
 
+Creating your own argument parser extension is pretty easy too, you can look at the implantation of KotlinBukkitAPI for understanding how its works (if this example not be enough).
+
+First will start with the signature from your extension function. We will build an argument parser for a Warp plugin that provide a Warp.
+
+``data class Warp(val name: String, val location: Location)``
+
+Just for continuing the design pattern of KotlinBukkitAPI command argument, we need the default message for `argMissing`.
+
+`ERROR: Please inform the warp argument`
+
+```kotlin
+val MISSING_WARP_ARGUMENT = "ERROR: Please inform the warp argument".color(ChatColor.RED)
+
+// return null if warp was not found
+fun Executor<*>.warpOrNull(
+    index: Int,
+    argMissing: TextComponent = MISSING_WARP_ARGUMENT
+): Warp?
+```
+
+This is the first step, we need an Index to get in the __Args Array__ and a argMissing if the player does not inform the warp argument.
+
+```kotlin
+val MISSING_WARP_ARGUMENT = "ERROR: Please inform the warp argument".color(ChatColor.RED)
+
+// return null if warp was not found
+fun Executor<*>.warpOrNull(
+    index: Int,
+    argMissing: TextComponent = MISSING_WARP_ARGUMENT
+): Warp? {
+  val warpName = string(index, argMissing)
+  return WarpManager.findWarp(warpName)
+}
+```
+
+You can use others Arguments Parsers like `string` that I use in your own arguments.
+
+Why I use `string()`: Be because they already have the argument missing validation.
+
+To complete, we need the Non-null Warp argument.
+
+```kotlin
+val MISSING_WARP_ARGUMENT = "ERROR: Please inform the warp argument".color(ChatColor.RED)
+
+// return null if warp was not found
+fun Executor<*>.warpOrNull(
+    index: Int,
+    argMissing: TextComponent = MISSING_WARP_ARGUMENT
+): Warp? {
+  val warpName = string(index, argMissing)
+  return WarpManager.findWarp(warpName)
+}
+
+val WARP_NOT_FOUND = "ERROR: Warp informed was not found".color(ChatColor.RED)
+
+fun Executor<*>.warp(
+    index: Int,
+    argMissing: TextComponent = MISSING_WARP_ARGUMENT,
+    notFound: TextComponent = WARP_NOT_FOUND
+): Warp = warpOrNull(index, argMissing) ?: fail(notFound)
+```
+
+We are done!
+
 ## TabComplete
