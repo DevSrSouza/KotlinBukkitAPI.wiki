@@ -57,7 +57,7 @@ inline fun Plugin.events(
 
 ## KListener interface
 
-This is use `event` lambda without Plugin parameter
+With this interface you can use `event` lambda without Plugin parameter.
 
 ```kotlin
 class MyListenerClass(override val plugin: MyPlugin) : KListener<MyPlugin> {
