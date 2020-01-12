@@ -283,6 +283,7 @@ interface MenuPlayerInventorySlot {
 
   fun updateSlot()
 }
+```
 
 - `showingItem` is the current ItemStack that is in the Player inventory.
 - `fun updateSlotToPlayer()`: updates the slot, calling `onUpdate` block to the current player viewing Menu.
