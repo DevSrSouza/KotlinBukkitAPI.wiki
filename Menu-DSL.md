@@ -476,3 +476,10 @@ val myMenu = menu("Servers", 4, true) {
 **RESULT**
 
 ![]()
+
+This is the basics of the Menu DSL, to keep learning but with, check out the [Menu DSL: Advanced documentation](Menu-DSL-Advanced).
+
+If you want to navigate into the code, you can check this two folder that contains all Menu structure.
+
+- [core/menu](https://github.com/DevSrSouza/KotlinBukkitAPI/tree/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/menu)
+- [core/dsl/menu](https://github.com/DevSrSouza/KotlinBukkitAPI/tree/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/dsl/menu)
