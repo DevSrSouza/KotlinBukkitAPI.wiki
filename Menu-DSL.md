@@ -112,7 +112,7 @@ val myMenu = menu("Servers", 4, true) {
   slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
     onClick {
       player.msg("§eTeleporting to Prision server.")
-      player.bungeecord.send("presion")
+      player.bungeecord.send("prision")
       close() // close the Menu
     }
   }
@@ -235,7 +235,7 @@ val myMenu = menu("Servers", 4, true) {
   slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
     onClick {
       player.msg("§eTeleporting to Prision server.")
-      player.bungeecord.send("presion")
+      player.bungeecord.send("prision")
       close() // close the Menu
     }
     onRender {
@@ -339,7 +339,7 @@ val myMenu = menu("Servers", 4, true) {
   slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
     onClick {
       player.msg("§eTeleporting to Prision server.")
-      player.bungeecord.send("presion")
+      player.bungeecord.send("prision")
       close() // close the Menu
     }
     onRender {
