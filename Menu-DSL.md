@@ -1,6 +1,6 @@
 Without a doubt, the Menu DSL is one of the best things that KotlinBukkitAPI can help you. In this part of the Wiki we will look at it.
 
-# Basic
+# Basics
 
 ```kotlin
 fun Plugin.menu(
@@ -185,6 +185,281 @@ slot(4, 5, coinsItem) {
       lore = lore.map {
         it.replace("{global_coins}", CoinsManager.getGlobalCoinsFormated(player))
         it.replace("{prision_coins}", CoinsManager.getPresionCoinsFormated(player))
+      }
+    }
+  }
+}
+```
+
+**RESULT**
+
+![]()
+
+## Auto update the Menu
+
+Let's change a little bit your Servers "buttons" to add the players online count of the server. The goal is that even with Menu open, the online player count keep updating with the current value of the server.
+
+Again, without the `coinsItem` to make the sample small.
+
+```kotlin
+val myMenu = menu("Servers", 4, true) {
+  val playersOnlineLore = listOf(" ", " §2Players online: {players_online} ")
+  slot(2, 3, item(Material.TNT).displayName("§cFactions")) {
+    onClick {
+      player.msg("§eTeleporting to Factions server.")
+      player.bungeecord.send("factions")
+      close() // close the Menu
+    }
+    onRender {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("factions"))
+        }
+      }
+    }
+  }
+  slot(2, 5, item(Material.GRASS).displayName("§aCreative")) {
+    onClick {
+      player.msg("§eTeleporting to Creative server.")
+      player.bungeecord.send("creative")
+      close() // close the Menu
+    }
+    onRender {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("factions"))
+        }
+      }
+    }
+  }
+  slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
+    onClick {
+      player.msg("§eTeleporting to Prision server.")
+      player.bungeecord.send("presion")
+      close() // close the Menu
+    }
+    onRender {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("factions"))
+        }
+      }
+    }
+  }
+}
+```
+
+This is getting big, later we will fix it, but now, lets make your Slot auto update.
+
+To achieve that goal, we will use a property of the Menu called `updateDelay` that define the update time of the menu in **ticks**.
+
+And we will use `onUpdate` block from SlotDSL.
+
+```kotlin
+typealias MenuPlayerSlotUpdateEvent = MenuPlayerSlotUpdate.() -> Unit
+
+// SlotDSL function
+fun onUpdate(update: MenuPlayerSlotUpdateEvent)
+
+class MenuPlayerSlotUpdate(
+        override val menu: Menu<*>,
+        override val slotPos: Int,
+        override val slot: Slot,
+        override val player: Player,
+        override val inventory: Inventory
+) : MenuPlayerInventorySlot
+```
+
+- `slotPos` is the current slot post in the Menu
+- `player` that is clicking in the Item
+
+We have the same structure from `MenuPlayerSlotRender`.
+
+```kotlin
+interface MenuPlayerInventorySlot {
+  var showingItem: ItemStack?
+  
+  fun updateSlotToPlayer()
+
+  fun updateSlot()
+}
+
+- `showingItem` is the current ItemStack that is in the Player inventory.
+- `fun updateSlotToPlayer()`: updates the slot, calling `onUpdate` block to the current player viewing Menu.
+- `fun updateSlot()`: updates the slot, calling `onUpdate` block to all players viewing the Menu.
+
+```kotlin
+val myMenu = menu("Servers", 4, true) {
+  val playersOnlineLore = listOf(" ", " §2Players online: {players_online} ")
+  slot(2, 3, item(Material.TNT).displayName("§cFactions")) {
+    onClick {
+      player.msg("§eTeleporting to Factions server.")
+      player.bungeecord.send("factions")
+      close() // close the Menu
+    }
+    onRender {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("factions"))
+        }
+      }
+    }
+    onUpdate {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("factions"))
+        }
+      }
+    }
+  }
+  slot(2, 5, item(Material.GRASS).displayName("§aCreative")) {
+    onClick {
+      player.msg("§eTeleporting to Creative server.")
+      player.bungeecord.send("creative")
+      close() // close the Menu
+    }
+    onRender {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("creative"))
+        }
+      }
+    }
+    onUpdate {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("creative"))
+        }
+      }
+    }
+  }
+  slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
+    onClick {
+      player.msg("§eTeleporting to Prision server.")
+      player.bungeecord.send("presion")
+      close() // close the Menu
+    }
+    onRender {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("prision"))
+        }
+      }
+    }
+    onUpdate {
+      showingItem?.meta<ItemMeta> {
+        lore = playersOnlineLore.map {
+          it.replace("{players_online}", ServerManager.getOnlinePlayers("prision"))
+        }
+      }
+    }
+  }
+}
+```
+
+Uff... Is getting bigger and... repetitive...
+
+The `onUpdate` and `onRender` is the same, we can use Kotlin extension function to solve this problem because the `MenuPlayerSlotRender` and `MenuPlayerSlotUpdate` implements `MenuPlayerInventorySlot`.
+
+```kotlin
+val myMenu = menu("Servers", 4, true) {
+  val playersOnlineLore = listOf(" ", " §2Players online: {players_online} ")
+
+  fun MenuPlayerInventorySlot.updateCurrentPlayersCount(
+      server: String
+  ) {
+    showingItem?.meta<ItemMeta> {
+      lore = playersOnlineLore.map {
+        it.replace("{players_online}", ServerManager.getOnlinePlayers(server))
+      }
+    }
+  }
+
+  slot(2, 3, item(Material.TNT).displayName("§cFactions")) {
+    onClick {
+      player.msg("§eTeleporting to Factions server.")
+      player.bungeecord.send("factions")
+      close() // close the Menu
+    }
+    onRender { updateCurrentPlayersCount("factions") }
+    onUpdate { updateCurrentPlayersCount("factions") }
+  }
+  slot(2, 5, item(Material.GRASS).displayName("§aCreative")) {
+    onClick {
+      player.msg("§eTeleporting to Creative server.")
+      player.bungeecord.send("creative")
+      close() // close the Menu
+    }
+    onRender { updateCurrentPlayersCount("creative") }
+    onUpdate { updateCurrentPlayersCount("creative") }
+  }
+  slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
+    onClick {
+      player.msg("§eTeleporting to Prision server.")
+      player.bungeecord.send("presion")
+      close() // close the Menu
+    }
+    onRender { updateCurrentPlayersCount("prision") }
+    onUpdate { updateCurrentPlayersCount("prision") }
+  }
+}
+```
+
+Much better... But we can do that with `onClick` to, is basic the same...
+
+```kotlin
+val myMenu = menu("Servers", 4, true) {
+  val playersOnlineLore = listOf(" ", " §2Players online: {players_online} ")
+
+  fun MenuPlayerInventorySlot.updateCurrentPlayersCount(
+      server: String
+  ) {
+    showingItem?.meta<ItemMeta> {
+      lore = playersOnlineLore.map {
+        it.replace("{players_online}", ServerManager.getOnlinePlayers(server))
+      }
+    }
+  }
+
+  fun MenuPlayerSlotInteract.teleportPlayerToServerAndNotify(
+      bungeeServer: String, displayName: String
+  ) {
+    player.msg("§eTeleporting to $displayName server.")
+    player.bungeecord.send(bungeeServer)
+    close() // close the Menu
+  }
+
+  slot(2, 3, item(Material.TNT).displayName("§cFactions")) {
+    onClick { teleportPlayerToServerAndNotify("faction", "Factions") }
+    onRender { updateCurrentPlayersCount("factions") }
+    onUpdate { updateCurrentPlayersCount("factions") }
+  }
+  slot(2, 5, item(Material.GRASS).displayName("§aCreative")) {
+    onClick { teleportPlayerToServerAndNotify("creative", "Creative") }
+    onRender { updateCurrentPlayersCount("creative") }
+    onUpdate { updateCurrentPlayersCount("creative") }
+  }
+  slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
+    onClick { teleportPlayerToServerAndNotify("prision", "Prision") }
+    onRender { updateCurrentPlayersCount("prision") }
+    onUpdate { updateCurrentPlayersCount("prision") }
+  }
+
+  val coinsItem = item(Material.EMERALD) {
+    displayName = "§2Network coins"
+    lore = listOf(
+        "  ",
+        " §2Global coins: §b{global_coins}"
+        " §2Prision coins: §b{prision_coins}
+    )
+  }
+  slot(4, 5, coinsItem) {
+    onRender {
+      showingItem?.meta<ItemMeta> {
+        lore = lore.map {
+          it.replace("{global_coins}", CoinsManager.getGlobalCoinsFormated(player))
+          it.replace("{prision_coins}", CoinsManager.getPresionCoinsFormated(player))
+        }
       }
     }
   }
