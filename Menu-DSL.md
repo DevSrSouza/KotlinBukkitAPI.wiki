@@ -1,6 +1,6 @@
 Without a doubt, the Menu DSL is one of the best things that KotlinBukkitAPI can help you. In this part of the Wiki we will look at it.
 
-## Basic
+# Basic
 
 ```kotlin
 fun Plugin.menu(
