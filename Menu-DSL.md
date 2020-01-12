@@ -123,3 +123,74 @@ val myMenu = menu("Servers", 4, true) {
 ![GIF HERE]()
 
 **NOTE** that is not teleporting to Other server because I'm not using BungeeCord. If you want to know more about KotlinBukkitAPI BungeeCord extesions, check the [documentation](BungeeCord).
+
+## Change item to a Player on open Menu
+
+Note that in your **coins** menu item, he has variables that is not Global, it is values for the Player that is opening the menu too.
+
+```kotlin
+val coinsItem = item(Material.EMERALD) {
+    displayName = "§2Network coins"
+    lore = listOf(
+            "  ",
+            " §2Global coins: §b{global_coins}"
+            " §2Prision coins: §b{prision_coins}
+    )
+}
+slot(4, 5, coinsItem) {
+    ...
+}
+```
+
+- `{global_coins}`, `{prision_coins}`
+
+We can use `onRender` to listen when the Slot is rendering to the Player (on open menu) and update the Item.
+
+```kotlin
+typealias MenuPlayerSlotRenderEvent = MenuPlayerSlotRender.() -> Unit
+
+fun onRender(render: MenuPlayerSlotRenderEvent)
+
+class MenuPlayerSlotRender(
+        override val menu: Menu<*>,
+        override val slotPos: Int,
+        override val slot: Slot,
+        override val player: Player,
+        override val inventory: Inventory
+) : MenuPlayerInventorySlot
+
+interface MenuPlayerInventorySlot {
+  var showingItem: ItemStack?
+  
+  ...
+}
+```
+
+- `slotPos` is the current slot post in the Menu
+- `player` that is clicking in the Item
+- `showingItem` is the current ItemStack that is in the Player inventory.
+
+```kotlin
+val coinsItem = item(Material.EMERALD) {
+  displayName = "§2Network coins"
+  lore = listOf(
+          "  ",
+          " §2Global coins: §b{global_coins}"
+          " §2Prision coins: §b{prision_coins}
+  )
+}
+slot(4, 5, coinsItem) {
+  onRender {
+    showingItem?.meta<ItemMeta> {
+      lore = lore.map {
+        it.replace("{global_coins}", CoinsManager.getGlobalCoinsFormated(player))
+        it.replace("{prision_coins}", CoinsManager.getPresionCoinsFormated(player))
+      }
+    }
+  }
+}
+```
+
+**RESULT**
+
+![]()
