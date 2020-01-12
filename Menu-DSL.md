@@ -99,18 +99,21 @@ val myMenu = menu("Servers", 4, true) {
     onClick {
       player.msg("§eTeleporting to Factions server.")
       player.bungeecord.send("factions")
+      close() // close the Menu
     }
   }
   slot(2, 5, item(Material.GRASS).displayName("§aCreative")) {
     onClick {
       player.msg("§eTeleporting to Creative server.")
       player.bungeecord.send("creative")
+      close() // close the Menu
     }
   }
   slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
     onClick {
       player.msg("§eTeleporting to Prision server.")
       player.bungeecord.send("presion")
+      close() // close the Menu
     }
   }
 }
@@ -118,3 +121,5 @@ val myMenu = menu("Servers", 4, true) {
 
 **RESULT**
 ![GIF HERE]()
+
+**NOTE** that is not teleporting to Other server because I'm not using BungeeCord. If you want to know more about KotlinBukkitAPI BungeeCord extesions, check the [documentation](BungeeCord).
