@@ -176,7 +176,7 @@ val coinsItem = item(Material.EMERALD) {
   lore = listOf(
           "  ",
           " §2Global coins: §b{global_coins}"
-          " §2Prision coins: §b{prision_coins}
+          " §2Prision coins: §b{prision_coins}"
   )
 }
 slot(4, 5, coinsItem) {
@@ -457,7 +457,7 @@ val myMenu = menu("Servers", 4, true) {
     lore = listOf(
         "  ",
         " §2Global coins: §b{global_coins}"
-        " §2Prision coins: §b{prision_coins}
+        " §2Prision coins: §b{prision_coins}"
     )
   }
   slot(4, 5, coinsItem) {
