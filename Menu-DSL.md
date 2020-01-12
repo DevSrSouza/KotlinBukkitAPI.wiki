@@ -291,6 +291,8 @@ interface MenuPlayerInventorySlot {
 
 ```kotlin
 val myMenu = menu("Servers", 4, true) {
+  updateDelay = 20 // 1 second
+
   val playersOnlineLore = listOf(" ", " §2Players online: {players_online} ")
   slot(2, 3, item(Material.TNT).displayName("§cFactions")) {
     onClick {
@@ -364,6 +366,8 @@ The `onUpdate` and `onRender` is the same, we can use Kotlin extension function 
 
 ```kotlin
 val myMenu = menu("Servers", 4, true) {
+  updateDelay = 20 // 1 second
+
   val playersOnlineLore = listOf(" ", " §2Players online: {players_online} ")
 
   fun MenuPlayerInventorySlot.updateCurrentPlayersCount(
@@ -410,6 +414,8 @@ Much better... But we can do that with `onClick` to, is basic the same...
 
 ```kotlin
 val myMenu = menu("Servers", 4, true) {
+  updateDelay = 20 // 1 second
+
   val playersOnlineLore = listOf(" ", " §2Players online: {players_online} ")
 
   fun MenuPlayerInventorySlot.updateCurrentPlayersCount(
