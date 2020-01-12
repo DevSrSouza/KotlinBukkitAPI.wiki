@@ -62,3 +62,59 @@ val myMenu = menu("Servers", 4, true) {
 **RESULT**
 
 ![]()
+
+## Listen players clicks
+
+Let's ignore the coinsItem for a second just for the code be small in the examples.
+
+```kotlin
+typealias MenuPlayerSlotInteractEvent = MenuPlayerSlotInteract.() -> Unit
+
+// class SlotDSL:
+fun onClick(click: MenuPlayerSlotInteractEvent)
+
+class MenuPlayerSlotInteract(
+        menu: Menu<*>,
+        override val slotPos: Int,
+        override val slot: Slot,
+        player: Player,
+        inventory: Inventory,
+        canceled: Boolean,
+        val click: ClickType,
+        val action: InventoryAction,
+        val clicked: ItemStack?,
+        val cursor: ItemStack?,
+        val hotbarKey: Int
+) : MenuPlayerInteract
+```
+
+- `slotPos` is the current slot post in the Menu
+- `player` that is clicking in the Item
+- `var canceled` if should cancel the Player pick the item (if you put in the Menu build `cancelOnClick` you don't need to change this value)
+- `clicked` the current ItemStack that is in the Inventory.
+
+```kotlin
+val myMenu = menu("Servers", 4, true) {
+  slot(2, 3, item(Material.TNT).displayName("§cFactions")) {
+    onClick {
+      player.msg("§eTeleporting to Factions server.")
+      player.bungeecord.send("factions")
+    }
+  }
+  slot(2, 5, item(Material.GRASS).displayName("§aCreative")) {
+    onClick {
+      player.msg("§eTeleporting to Creative server.")
+      player.bungeecord.send("creative")
+    }
+  }
+  slot(2, 7, item(Material.IRON_PICKAXE).displayName("§cPrision")) {
+    onClick {
+      player.msg("§eTeleporting to Prision server.")
+      player.bungeecord.send("presion")
+    }
+  }
+}
+```
+
+**RESULT**
+![GIF HERE]()
