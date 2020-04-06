@@ -477,7 +477,7 @@ val myMenu = menu("Servers", 4, true) {
 
 ![]()
 
-This is the basics of the Menu DSL, to keep learning but with, check out the [Menu DSL: Advanced documentation](Menu-DSL-Advanced).
+This is the basics of the Menu DSL, to keep learning, check out the [Menu DSL: Advanced documentation](Menu-DSL-Advanced).
 
 If you want to navigate into the code, you can check this two folder that contains all Menu structure.
 
