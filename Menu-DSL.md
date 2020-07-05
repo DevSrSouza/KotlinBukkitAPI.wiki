@@ -193,6 +193,16 @@ slot(4, 5, coinsItem) {
 
 **RESULT**
 
+** Note ** that `slot(...)` support null items, this means that if you want to set a item only in onRender, this is possible!
+
+```kotlin
+slot(4, 5, null) {
+  onRender {
+    showingItem = item(Material.DIAMOND)
+  }
+}
+```
+
 ![]()
 
 ## Auto update the Menu
