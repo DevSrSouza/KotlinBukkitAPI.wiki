@@ -1,4 +1,4 @@
-## Setup
+## Setup dependencies
 
 ### Gradle Groovy
 ```groovy
@@ -27,3 +27,44 @@ dependencies {
   compileOnly("br.com.devsrsouza.kotlinbukkitapi:core:0.1.0-SNAPSHOT") // core
 }
 ```
+
+The recommendation is to go with **Gradle Kotlin DSL**.
+
+## Setup plugin configuration
+Your plugin should depend on KotlinBukkitAPI, in this case, you should add it at your `plugin.yml`.
+
+Your recommendation is that you use Minecrell Gradle Plugin called [**plugin-yml**](https://github.com/Minecrell/plugin-yml) for auto create the `plugin.yml` directly from your Gradle script.
+
+```kotlin
+bukkit {
+    main = "${project.group}.${project.name.toLowerCase()}.${project.name}Plugin"
+    author = "Your Name"
+    website = "yourwebsite.com"
+    depend = listOf("KotlinBukkitAPI")
+
+    description = "The plugin description."
+}
+```
+
+This snippet configuration will use your gradle project group + project name for the package and for the Main Class `ProjectName` + Plugin at the end.
+
+## Plugin Main.
+
+KotlinBukkitAPI works the same as work with any plugin, is not required a new type of definition, you can go just with `JavaPlugin`.
+
+However, we have a custom Plugin definition called `KotlinPlugin`, this allows more features for your plugin using KotlinBukkitAPI, like Lifecycles, and we `STRONG RECOMMEND` to you it.
+
+```kotlin
+
+class MyTestPlugin : KotlinPlugin() {
+  override fun onPluginEnable() {
+    println("Hello World!")
+  }
+  override fun onPluginDisable() {
+    println("Goodbye!")
+  }
+} 
+
+```
+
+## Modules
