@@ -14,6 +14,7 @@ This wiki contains the following topics:
    - [Event as Coroutines Flow](Event-as-Coroutines-Flow)
    - [Event as a lambda](Event-as-a-lambda)
  - [Menu DSL](Menu-DSL)
+   - [Pagination](Menu-DSL-Pagination)
  - [Configuration](Configuration)
  - Plugin
    - [WithPlugin interface](WithPlugin-interface)
