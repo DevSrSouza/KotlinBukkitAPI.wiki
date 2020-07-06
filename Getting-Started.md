@@ -68,3 +68,8 @@ class MyTestPlugin : KotlinPlugin() {
 ```
 
 ## Modules
+
+## Starter Project
+We have a starter project for you with all things configured in Gradle, just clone/download and open in your IntelliJ.
+
+**[KotlinMinecraft/KBAPI-StarterProject](https://github.com/KotlinMinecraft/KBAPI-StarterProject/)**
