@@ -52,7 +52,7 @@ This snippet configuration will use your gradle project group + project name for
 
 KotlinBukkitAPI works the same as work with any plugin, is not required a new type of definition, you can go just with `JavaPlugin`.
 
-However, we have a custom Plugin definition called `KotlinPlugin`, this allows more features for your plugin using KotlinBukkitAPI, like Lifecycles, and we `STRONG RECOMMEND` to you it.
+However, we have a custom Plugin definition called `KotlinPlugin`, this allows more features for your plugin using KotlinBukkitAPI, like Lifecycles, and we **STRONG RECOMMEND** to you it.
 
 ```kotlin
 
