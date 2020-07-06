@@ -14,7 +14,7 @@ fun Plugin.simpleCommand(
 Simple, but, what is ExecutorBlock? is simples too, is a lambda with a Receiver.
 
 ```kotlin
-typealias ExecutorBlock = Executor<CommandSender>.() -> Unit
+typealias ExecutorBlock = suspend Executor<CommandSender>.() -> Unit
 
 class Executor<E : CommandSender>(
         val sender: E,
