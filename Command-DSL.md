@@ -32,6 +32,8 @@ myPlugin.simpleCommand("hello") {
 }
 ```
 
+**Note**: ExecutorBlock is a suspend block, this that you can use Coroutines inside of it, by default, it use the Bukkit Main Thread, this means, do not do block operation or heavy tasks without change the your context, like using: `withContext(Dispatchers.IO) {}`.
+
 **IMPORTANT**: The commands are auto registered by KotlinBukkitAPI.
 
 ----------
@@ -129,6 +131,8 @@ myPlugin.command("spawn") {
 `onlyInGameMessage`: When a command just have `executorPlayer` this message will be sent to the console when try to use the command.
 
 If the command has `executorPlayer` and `executor`, the `executorPlayer` will be usage to Player and `executor` when is not a Player (console)
+
+**Important**: `executorPlayer` like the normal `executor`, it is suspend, but, the main difference is that the Coroutine of the executor player in canceled on the player disconnection, preventing Coroutines Job Leaks. If you don't use with attention, you could find some bugs when using it.
 
 ------
 
