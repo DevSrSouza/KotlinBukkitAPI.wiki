@@ -15,8 +15,6 @@ This wiki contains the following topics:
    - [Event as a lambda](Event-as-a-lambda)
  - [Menu DSL](Menu-DSL)
  - [Configuration](Configuration)
- - [Text Components(Spigot)](Spigot-Text-Components)
- - [Player utils and extensions](Player-utils-and-extensions)
  - Plugin
    - [WithPlugin interface](WithPlugin-interface)
    - [Plugin Lifecycle](Plugin-Lifecycle)
