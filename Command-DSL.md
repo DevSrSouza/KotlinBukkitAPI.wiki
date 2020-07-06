@@ -132,7 +132,7 @@ myPlugin.command("spawn") {
 
 If the command has `executorPlayer` and `executor`, the `executorPlayer` will be usage to Player and `executor` when is not a Player (console)
 
-**Important**: `executorPlayer` like the normal `executor`, it is suspend, but, the main difference is that the Coroutine of the executor player in canceled on the player disconnection, preventing Coroutines Job Leaks. If you don't use with attention, you could find some bugs when using it.
+**Important**: `executorPlayer` like the normal `executor`, it is suspend, but, the main difference is that the Coroutine of the executor player in canceled on the player disconnection, preventing Coroutines Job Leaks. If you don't use with attention, you could find some bugs when using it. Because by default it runs in the Main Thread, if you are not using any Coroutines calls, like `delay()` or others, your task will ALWAYS complete, don't be afraid.
 
 ------
 
