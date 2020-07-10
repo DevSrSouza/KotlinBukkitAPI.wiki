@@ -142,3 +142,19 @@ menu("test", 3, false) {
     }
 }
 ```
+
+## Data
+
+One of the most powerful features of the Menu is the Data. The Menu holds data values in a Map/Dictionary that you can easily insert and access.
+
+The Menu has four types of data cache.
+
+- `data` - Global data that is shared with all viewers/players.
+- `playerData` - Holds only the Player data and its is cleared when the Player closes the Menu.
+- `slotData` - Global slot data that is shared with all viewers/players and you can only access within a Slot.
+- `playerSlotData` - Holds only the Player slot data, that you can only access within as slot (such as `onClick`) and its is cleared when the Player closes the Menu.
+
+`data` and `playerData` can easily be access when it's not inside that menu, this means that you can insert some value before open the Menu to a Player, and use this data inside the Menu to different things.
+
+WIP
+
