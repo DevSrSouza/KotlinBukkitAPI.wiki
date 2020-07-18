@@ -1,7 +1,7 @@
 Event Flow is a reactive way to listen to events, its use [Coroutines Flow](https://kotlinlang.org/docs/reference/coroutines/flow.html).
 
 ```kotlin
-suspend inline fun <reified T : Event> Plugin.eventFlow(
+inline fun <reified T : Event> Plugin.eventFlow(
     assign: Player? = null,
     priority: EventPriority = EventPriority.NORMAL,
     ignoreCancelled: Boolean = false
