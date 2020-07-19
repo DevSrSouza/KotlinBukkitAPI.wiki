@@ -218,6 +218,8 @@ command("rankinfo") {
 
 With this menu, you will have one menu that can be used to show all your Ranks information.
 
+This can be used to add filters to a Shop or Auction Menu and much more.
+
 ## Mastering Menus
 
 One of the most important things that you need to know is the events inheritance, because this can help you make your code less repeatable.
