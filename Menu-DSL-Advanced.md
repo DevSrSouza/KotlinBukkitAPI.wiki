@@ -156,5 +156,197 @@ The Menu has four types of data cache.
 
 `data` and `playerData` can easily be access when it's not inside that menu, this means that you can insert some value before open the Menu to a Player, and use this data inside the Menu to different things.
 
-WIP
+Okay, let's go to an example.
+
+CASE: We have a RankUP plugin, and we will create a Menu that show information about a Rank.
+
+For that, we will need a small data class that holds a Rank and their information: ``data class Rank(val name: String, val upgradePrice: Double, val description: String)``
+
+```kotlin
+val menuRankInfo = menu("Rank Information", 3, true) {
+  // first we will use preOpen to check if has a player data key with the name `rank`
+  // if does not, we will cancel the open of the menu because none Rank was insert.
+  preOpen {
+    if(getPlayerData("rank") == null)
+      canceled = true
+  }
+
+  slot(2, 4, item(Material.PAPER)) {
+    onRender {
+      val rank = getPlayerData("rank") as Rank
+      
+      showingItem?.lore(rank.description.split("\n"))?.displayName(rank.name)
+    }
+  }
+
+  slot(2, 6, item(Material.EMERALD).displayName("Upgrade: {{price}}")) {
+    onRender {
+      val rank = getPlayerData("rank") as Rank
+
+      showingItem?.displayName(showingItem?.itemMeta?.displayName?.replace("{{price}}", rank.upgradePrice))
+    }
+  }
+}
+```
+
+`getPlayerData` that has only key/value is a function that is provided in `MenuPlayer` to make an easy way to extract it.
+
+```kotlin
+interface MenuPlayer {
+    val menu: Menu<*>
+    val player: Player
+
+    fun putPlayerData(key: String, value: Any)
+
+    fun getPlayerData(key: String): Any?
+}
+```
+
+We will need to create a simple command that will open the menu and use `playerData` to insert the Rank.
+
+```kotlin
+command("rankinfo") {
+  executorPlayer {
+    val rankName = string(0)
+    val rank = findRankByName(rankName) ?: fail("Rank not found!")
+
+    menuRankInfo.putPlayerData(sender, "rank", rank)
+    menuRankInfo.openToPlayer(sender)
+  }
+}
+```
+
+With this menu, you will have one menu that can be used to show all your Ranks information.
+
+## Mastering Menus
+
+One of the most important things that you need to know is the events inheritance, because this cam help you make your code less repeatable.
+
+Let's look into the onClick structure that is an extension of `MenuPlayerSlotInteract`.
+
+```kotlin
+open class MenuPlayerSlotInteract(
+        menu: Menu<*>,
+        override val slotPos: Int,
+        override val slot: Slot,
+        player: Player,
+        inventory: Inventory,
+        canceled: Boolean,
+        val click: ClickType,
+        val action: InventoryAction,
+        val clicked: ItemStack?,
+        val cursor: ItemStack?,
+        val hotbarKey: Int
+) : MenuPlayerInteract(menu, player, inventory, canceled), MenuPlayerInventorySlot
+```
+
+Here we can see that we have a lot of properties that we have access and the `inheritance` from `MenuPlayerInteract` and `MenuPlayerInventorySlot`.
+
+Let's look into the `MenuPlayerInteract` first.
+
+```kotlin
+open class MenuPlayerInteract(
+        override val menu: Menu<*>,
+        override val player: Player,
+        override val inventory: Inventory,
+        override var canceled: Boolean
+) : MenuPlayerInventory, MenuPlayerCancellable
+```
+
+Here we can see that we have more properties that we have access to it and more inheritance.
+
+`MenuPlayerInventory` is a big one that we can manage the inventory that is open to a Player.
+
+```kotlin
+interface MenuPlayerInventory : MenuPlayer {
+    val inventory: Inventory
+
+    // closes the menu to the player
+    fun close()
+
+    fun getItem(line: Int, slot: Int): ItemStack?
+
+    fun getItem(slot: Int): ItemStack?
+
+    fun setItem(line: Int, slot: Int, item: ItemStack?)
+
+    fun setItem(slot: Int, item: ItemStack?)
+
+    fun getPlayerItem(line: Int, slot: Int): ItemStack?
+
+    fun getPlayerItem(slot: Int): ItemStack?
+
+    fun setPlayerItem(line: Int, slot: Int, item: ItemStack?)
+
+    fun setPlayerItem(slot: Int, item: ItemStack?)
+
+    fun getLine(line: Int): List<ItemStack?>
+
+    fun getPlayerLine(line: Int): List<ItemStack?>
+
+    fun updateToPlayer()
+}
+```
+
+`MenuPlayer` is the final, and it holds the menu and the Player that this event is from.
+
+```kotlin
+interface MenuPlayer {
+    val menu: Menu<*>
+    val player: Player
+
+    fun putPlayerData(key: String, value: Any)
+
+    fun getPlayerData(key: String): Any?
+}
+```
+
+Okay, let's go up to the `MenuPlayerInteract` and continue into the `MenuPlayerCancellable`
+
+`MenuPlayerCancellable` to cancel the events.
+
+```kotlin
+interface MenuPlayerCancellable : MenuPlayer {
+    var canceled: Boolean
+}
+```
+
+Okay, we already see the `MenuPlayer`, now let's go up again into the `MenuPlayerSlotInteract` and go to `MenuPlayerInventorySlot`
+
+```kotlin
+interface MenuPlayerInventorySlot : MenuPlayerSlot, MenuPlayerInventory {
+
+    // update the slot item that is beeing showed to the player in the Inventory.
+    var showingItem: ItemStack?
+
+    fun updateSlotToPlayer()
+
+    fun updateSlot()
+}
+```
+
+`MenuPlayerInventory` we already see, note that this has a pattern from the Menu events, we can have the same Interfaces.
+Okay, let's go into the `MenuPlayerSlot`
+
+```kotlin
+interface MenuPlayerSlot : MenuPlayer {
+    val slotPos: Int
+    val slot: Slot
+
+    fun putPlayerSlotData(key: String, value: Any)
+
+    fun getPlayerSlotData(key: String): Any?
+}
+```
+
+After all this code, and all this interface, we a lot of inheritance and it's important to know all of it, because with this knowledge, work with the Menu DSL in a much simpler and much powerful.
+
+We can check all the Events and their inheritance here:
+
+- [Menu](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/menu/MenuEvents.kt)
+- [Slot](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/core/src/main/kotlin/br/com/devsrsouza/kotlinbukkitapi/menu/slot/SlotEvents.kt)
+
+## Pagination and more.
+
+With all this API is possible to to do more complex things like an easy pagination that you can see more about in the [Menu DSL Pagination Docs](Menu-DSL-Pagination).
 
