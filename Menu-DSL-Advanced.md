@@ -220,7 +220,7 @@ With this menu, you will have one menu that can be used to show all your Ranks i
 
 ## Mastering Menus
 
-One of the most important things that you need to know is the events inheritance, because this cam help you make your code less repeatable.
+One of the most important things that you need to know is the events inheritance, because this can help you make your code less repeatable.
 
 Let's look into the onClick structure that is an extension of `MenuPlayerSlotInteract`.
 
