@@ -7,6 +7,7 @@ This wiki contains the following topics:
  - [Introduction](#Home) - This page
  - [Getting Started](Getting-Started)
  - [How KotlinPlugin Works](How-KotlinPlugin-Works)
+ - [WithPlugin interface](WithPlugin-interface)
  - [Items extensions](Items)
  - [Command DSL](Command-DSL)
    - [Command Fail](Command-Fail)
@@ -18,7 +19,6 @@ This wiki contains the following topics:
    - [Advanced](Menu-DSL-Advanced)
    - [Pagination](Menu-DSL-Pagination)
  - [Configuration](Configuration)
- - [WithPlugin interface](WithPlugin-interface)
  - Collections
    - [Expiration List](Expiration-List)
    - [Online Player Collections](Online-Player-Collections)
