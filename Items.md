@@ -30,6 +30,10 @@ fun Material.asItemStack(
 val item = Material.DIAMOND.asItemStack()
 ```
 
+``fun ItemStack.displayName(displayName: String): ItemStack``
+
+``fun ItemStack.lore(lore: List<String>): ItemStack``
+
 --------
 
 ```kotlin
@@ -42,8 +46,6 @@ val materialData = Material.WOOL.asMaterialData(5)
 ### ItemMeta builder
 
 Kotlin has some features that help us never use ItemBuilders again, extension functions is one, because when can just add any function to the [ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html). Other one is "build blocks" like [apply](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/apply.html) and [with](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/with.html).
-
-Currently, the KotlinBukkitAPI does not add extensions like normal ItemBuilder in Java, I believe that you should use *native* ItemStack functions and properties, but sometimes this is painful, like [ItemMeta](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/meta/ItemMeta.html).
 
 ```kotlin
 fun <T : ItemMeta> ItemStack.meta(
