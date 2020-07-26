@@ -30,10 +30,6 @@ fun Material.asItemStack(
 val item = Material.DIAMOND.asItemStack()
 ```
 
-``fun ItemStack.displayName(displayName: String): ItemStack``
-
-``fun ItemStack.lore(lore: List<String>): ItemStack``
-
 --------
 
 ```kotlin
@@ -42,6 +38,12 @@ fun Material.asMaterialData(data: Byte = 0): MaterialData
 //usage
 val materialData = Material.WOOL.asMaterialData(5)
 ```
+
+### ItemStack
+
+``fun ItemStack.displayName(displayName: String): ItemStack``
+
+``fun ItemStack.lore(lore: List<String>): ItemStack``
 
 ### ItemMeta builder
 
