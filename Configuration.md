@@ -23,12 +23,14 @@ First declare your example configuration models.
 ```kotlin
 @Serializable
 data class YourConfig(
+  @ChangeColor
   val noPermissionMessage: String = "&cYou don't have permission to use this command",
   val commandsMessages: CommandsMessage = CommandsMessages()
 )
 
 @Serializable
 data class CommandsMessage(
+  @ChangeColor
   val onTeleportHome: String = "&eYou teleport to your home."
 )
 ```
@@ -54,7 +56,7 @@ fun <T : Any> KotlinPlugin.config(
         file: String,
         defaultModel: T,
         serializer: KSerializer<T>,
-        type: StringFormat = Yaml.default,
+        type: StringFormat = Yaml(BukkitSerialModule()),
         loadOnEnable: Boolean = false,
         saveOnDisable: Boolean = false,
         alwaysRestoreDefaults: Boolean = true
@@ -65,6 +67,23 @@ fun <T : Any> KotlinPlugin.config(
 - You can set to your config only loads on the Plugin `onEnable` with `loadOnEnable`.
 - You can set to your config be saved when the plugins disable/server closes with `saveOnDisable`.
 
+## Bukkit Objects Serialization
+
+KotlinBukkitAPI has built-in serializations for Kotlinx.serialization that is provided in runtime by using `@ContexualSerialization`.
+
+The currently supported type are:
+
+- Block
+- Chunk
+- Location
+- MaterialData
+- Material
+- World
+
+## Custom annotations
+
+You can see in your above configuration that we use a Custom annotation provided by KotlinBukkitAPI called `@ChangeColor` what this does is that when saving and loading your configuration, will automatically translate the color codes, this means that when saving into the Config will be used `&` and when loading from the Config `§`.
+
 ## Recommendations
 
 The recommendation is to always set your configurations with default values, only not in Entity models.
@@ -72,14 +91,15 @@ The reason for that is that KotlinBukkitAPI will load your configuration and sav
 
 ##### The entity use case
 
-Think about a Kit object that should ALWAYS have a `name` and a `price`. In this case, is not allowed to have a kit that does not have this properties and in this case should throw a error.
+Think about a Kit object that should ALWAYS have a `name` and a `price`. In this case, is not allowed to have a kit that does not have this properties and in this case should throw an error.
 
 ```kotlin
 @Serialiable
 data class Kit(
   val name: String,
   val price: Double,
-  val icon: String = "PAPER",
+  @ContexualSerialization
+  val icon: MaterialData = Material.PAPER.asMaterialData(),
   val items: List<String> = listOf()
 )
 
