@@ -22,7 +22,7 @@ This wiki contains the following topics:
  - Collections
    - [Expiration List](Expiration-List)
    - [Online Player Collections](Online-Player-Collections)
- - [Exposed extension](Exposed)
+ - [Jetbrains Exposed extension](Exposed)
  - [Coroutines and Skedule](Coroutines-and-Skedule)
  - [BungeeCord](BungeeCord)
  - [Plugins extension (plugins module)](Plugins-Module)
