@@ -2,7 +2,7 @@ The [Jetbrains Exposed](https://github.com/JetBrains/Exposed) is a great and eas
 
 KotlinBukkitAPI provides some extensions and helpers to work easily on a Bukkit Plugin.
 
-The recomendation is to use Exposed + [HikariPC](https://github.com/brettwooldridge/HikariCP) to handle your connections pool more effective.
+The recomendation is to use Exposed + [HikariCP](https://github.com/brettwooldridge/HikariCP) to handle your connections pool more effective.
 
 ## Database Helper
 
