@@ -48,6 +48,18 @@ bukkit {
 
 This snippet configuration will use your gradle project group + project name for the package and for the Main Class `ProjectName` + Plugin at the end.
 
+## External Dependencies
+
+KotlinBukkitAPI ships with it a couple Kotlin libraries, because of that, you do not need to shade it inside your jar, you can and you should let this to KotlinBukkitAPI provide in the runtime (in the server).
+
+Letting KotlinBukkitAPI take care of these libraries will prevent runtime version conflits with other plugins.
+
+- Kotlin STD Lib JDK 8
+- Kotlinx.Coroutines
+- Kotlinx.Serialization (runtime)
+- Kaml
+- [Skedule](https://github.com/okkero/Skedule)
+
 ## Plugin Main.
 
 KotlinBukkitAPI works the same as work with any plugin, is not required a new type of definition, you can go just with `JavaPlugin`.
