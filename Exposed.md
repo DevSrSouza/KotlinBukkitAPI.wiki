@@ -4,6 +4,15 @@ KotlinBukkitAPI provides some extensions and helpers to work easily on a Bukkit 
 
 The recomendation is to use Exposed + [HikariCP](https://github.com/brettwooldridge/HikariCP) to handle your connections pool more effective.
 
+These extensions are provided in the **exposed module**:
+
+```kotlin
+dependencies {
+  ...
+  implementation("br.com.devsrsouza.kotlinbukkitapi:exposed:0.1.0-SNAPSHOT")
+}
+```
+
 ## Database Helper
 
 The project provides a database helper to easily generate HikariDataSource to be used in the Exposed Database.
