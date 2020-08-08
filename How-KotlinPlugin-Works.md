@@ -25,7 +25,7 @@ yourPlugin.registerKotlinPlugin(100) {
 
 ### LifecycleListener
 
-LifecycleListener is a utility interface to be used in your managers classes, it uses `WithPlugin` interface, this means that all extesions provided to `WithPlugin` we will have here.
+LifecycleListener is a utility interface to be used in your managers classes, it uses [WithPlugin](WithPlugin-interface) interface, this means that all extesions provided to `WithPlugin` we will have here.
 
 ```kotlin
 interface LifecycleListener<T : KotlinPlugin> : PluginLifecycleListener, WithPlugin<T> {
