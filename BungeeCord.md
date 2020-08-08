@@ -4,13 +4,13 @@ Provided functions by the KotlinBukkitAPI:
 
 ```kotlin
 // sends the player to a Server
-fun server(server: String)
+fun sendToServer(server: String)
 // returns the IP of the Player (Address and Port)
-suspend fun ip(): Pair<String, Int>
+suspend fun retrieveIp(): Pair<String, Int>
 // returns the amout of players online in a server or "ALL" to all servers
-suspend fun online(server: String = "ALL"): Int
+suspend fun onlinePlayerAt(server: String = "ALL"): Int
 // returns the current server name in the BungeeCord
-suspend fun getServerName(): String
+suspend fun retrieveServerName(): String
 // Kicks a Player from the Proxy (BungeeCord)
 fun kickPlayer(player: String, reason: String)
 ```
@@ -18,9 +18,9 @@ fun kickPlayer(player: String, reason: String)
 #### Usage
 
 ```kotlin
-player.bungeecord.server("factions")
+player.bungeecord.sendToServer("factions")
 
-val playerIp = player.bungeecord.ip()
+val playerIp = player.bungeecord.retrieveIp()
 
 player.msg("Your current ip is: $playerIp")
 ```
