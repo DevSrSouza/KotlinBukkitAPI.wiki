@@ -1,6 +1,6 @@
 Online player collections is a set of collections that can be used to store online players, when the Player quits the server it's removed from the collection, calling (if specified) the `WhenPlayerQuitCollectionCallback`.
 
-Because it used Bukkit events, its extensions is from Plugin (There is extension for [WithPlugin](WithPlugin-interface) as well).
+Because it used Bukkit events, the functions extends Plugin (There is extension for [WithPlugin](WithPlugin-interface) as well).
 
 ## List & Set
 
