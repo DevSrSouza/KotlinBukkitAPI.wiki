@@ -23,7 +23,7 @@ Normally you will be able to easy access `BukkitDispatchers` in your code base i
 
 KotlinBukkitAPI has a lot to offer when using Coroutines, we recommend that if you not use yet, starts to use it because help us in many tasks. The project has coroutines built in the [Command DSL](Command-DSL), provides an [Event Flow](Event-as-Coroutines-Flow) and much more.
 
-#### Scopes
+### Scopes
 
 If you notice, in the previous snippet, we use `pluginCoroutineScope`, this scopes is provided by the KotlinBukkitAPI.
 
@@ -37,7 +37,7 @@ We also provide a `playerCoroutineScope`, the key difference is that is bound to
 
 `LifecycleListener<*>.playerCoroutineScope` & `KotlinPlugin.playerCoroutineScope`
 
-#### Usage recommendations
+### Usage recommendations
 
 When using Coroutines in general the recommendations is to build your APIs safe as possible, using [Structured concurrency](https://medium.com/@elizarov/structured-concurrency-722d765aa952) is really important to let your project **Job leak free**.
 
@@ -77,4 +77,24 @@ pluginCoroutineScope.launch(Dispatchers.IO) {
 
 This will improve safety because you can use this `updateBlocks` in other parts of your code base but sometimes you can forget the `withContext`.
 
+### Utilities
 
+**takeMaxPerTick**
+
+------
+
+Is possible to suspend your Coroutines until the next server tick if it uses the max milliseconds that you want to use in a tick.
+
+```kotlin
+val maxBlock = locMax.block
+val minBlock = locMin.block
+
+for(block in minBlock..maxBlock) {
+  block.type = Material.DIRT
+  takeMaxPerTick(5.millisecond)
+}
+```
+
+Result
+
+![takeMaxPerTick result](https://i.imgur.com/2zPO8Si.gif)
