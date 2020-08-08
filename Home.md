@@ -20,7 +20,7 @@ This wiki contains the following topics:
    - [Pagination](Menu-DSL-Pagination)
  - [Configuration](Configuration)
  - Collections
-   - [Expiration List](Expiration-List)
+   - [Expiration Collections](Expiration-Collections)
    - [Online Player Collections](Online-Player-Collections)
  - [Jetbrains Exposed extension](Exposed)
  - [Coroutines and Skedule](Coroutines-and-Skedule)
