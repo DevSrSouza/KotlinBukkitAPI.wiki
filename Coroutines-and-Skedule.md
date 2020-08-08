@@ -81,6 +81,8 @@ This will improve safety because you can use this `updateBlocks` in other parts 
 
 **takeMaxPerTick**
 
+`Plugin.takeMaxPerTick(time: Millisecond)` & `WithPlugin<*>.takeMaxPerTick(time: Millisecond)`
+
 ------
 
 Is possible to suspend your Coroutines until the next server tick if it uses the max milliseconds that you want to use in a tick.
