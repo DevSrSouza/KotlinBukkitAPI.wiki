@@ -1,6 +1,6 @@
 KotlinBukkitAPI provides an extension to Menu DSL to work with menus that needs Pagination.
 
-On this documentation we will cover how use Pagination in the full potention.
+This page will cover how to use the Pagination system to it's full potential.
 
 ## Basic
 
@@ -35,11 +35,11 @@ val myMenu = menu("Materials menu", 6, true) {
    val nextPage = slot(6, 9, item(Material.ARROW).displayName("Next page"))
    val previousPage = slot(6, 1, item(Material.ARROW).displayName("Previous page"))
 
-   val page = pagination(
+   val pagination = pagination(
         itemsProvider = Material.values().toMutableList().asObservable(),
         nextPageSlot = nextPage,
         previousPageSlot = previousPage,
-        startLine = 1
+        startLine = 1,
         endLine = 5
    ) {
      slot {
@@ -78,3 +78,103 @@ Note: some Materials will get bug because there is not texture in the game.
 
 ![RESULT]()
 
+## Adapters
+
+With `itemsAdapterOnOpen` & `itemsAdapterOnUpdate` is possible to adapt the collection when a Player open the Menu or when the Pagination or Menu get updated, for everyone or for the player.
+
+With the power of the Player Data that we already know how to use from the [Menu DSL Advanced](Menu-DSL-Advanced), we can put information in the menu and use it in the Adapter.
+
+We will use Player Data to insert FILTERS into the Menu to be used in the pagination.
+
+`typealias ItemsAdapter<T> = MenuPlayer.(List<T>) -> List<T>`
+
+```kotlin
+// before open the menu to player
+const val KEY_MATERIAL_NAME_FILTER = "material-name"
+
+myMenu.putPlayerData(player, KEY_MATERIAL_NAME_FILTER, playerCommandInputMaterial)
+
+val myMenu = menu("Materials menu", 6, true) {
+
+   val nextPage = slot(6, 9, item(Material.ARROW).displayName("Next page"))
+   val previousPage = slot(6, 1, item(Material.ARROW).displayName("Previous page"))
+
+   val pagination = pagination(
+        itemsProvider = Material.values().toMutableList().asObservable(),
+        nextPageSlot = nextPage,
+        previousPageSlot = previousPage,
+        startLine = 1,
+        endLine = 5,
+        itemsAdapterOnOpen = { items ->
+            val materialName = getPlayerData(KEY_MATERIAL_NAME_FILTER) as? String?
+            if(materialName != null) {
+                items.filter { it.name.contains(materialName, ignoreCase = true) }
+            } else {
+                items
+            }
+        }
+   ) {
+     slot {
+        onRender { material ->
+           showingItem = item(material ?: Material.STAINED_GLASS_PANE)
+        }
+        onClick { material ->
+           if(material != null) {
+               player.msg("You click at the material: ${material.name}")
+           }
+        }
+     }
+   }
+}
+```
+
+![RESULT]()
+
+`itemsAdapterOnUpdate` can easily be use as well by providing the update at a Button in the Menu.
+
+```kotlin
+val myMenu = menu("Materials menu", 6, true) {
+
+   val nextPage = slot(6, 9, item(Material.ARROW).displayName("Next page"))
+   val previousPage = slot(6, 1, item(Material.ARROW).displayName("Previous page"))
+
+   val pagination = pagination(
+        itemsProvider = Material.values().toMutableList().asObservable(),
+        nextPageSlot = nextPage,
+        previousPageSlot = previousPage,
+        startLine = 1,
+        endLine = 5,
+        itemsAdapterOnOpen = { items ->
+            val materialName = getPlayerData(KEY_MATERIAL_NAME_FILTER) as? String?
+            if(materialName != null) {
+                items.filter { it.name.contains(materialName, ignoreCase = true) }
+            } else {
+                items
+            }
+        },
+        itemsAdapterOnUpdate = { items ->
+            // here we do not have much to do because of the limitation of scope
+            // from this example, but if is a shop, you can reload all Player specific selling items
+            // and when some one buy it, when reload, it is removed.
+            items
+        }
+   ) {
+     slot {
+        onRender { material ->
+           showingItem = item(material ?: Material.STAINED_GLASS_PANE)
+        }
+        onClick { material ->
+           if(material != null) {
+               player.msg("You click at the material: ${material.name}")
+           }
+        }
+     }
+   }
+
+   slot(6, 5, item(Material.PAPER).displayName("reload the list")) {
+      onClick {
+         pagination.updateItemsToPlayer(this)
+      }
+   }
+}
+```
