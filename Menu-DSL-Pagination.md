@@ -43,11 +43,15 @@ val myMenu = menu("Materials menu", 6, true) {
         endLine = 5
    ) {
      slot {
-        onRender { material -> // a item from your collection
-           showingItem = item(material)
+        onRender { material -> // a nullable item from your collection
+           // null if case that this slot is not being used
+           // this provided you with the power of add a custom item for let your menu pretty
+           showingItem = item(material ?: Material.STAINED_GLASS_PANE)
         }
-        onClick { material ->
-           player.msg("You click at the material: ${material.name}")
+        onClick { material -> // a nullable item from your collection
+           if(material != null) {
+               player.msg("You click at the material: ${material.name}")
+           }
         }
      }
    }
