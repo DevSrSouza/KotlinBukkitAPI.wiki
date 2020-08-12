@@ -178,3 +178,57 @@ val myMenu = menu("Materials menu", 6, true) {
    }
 }
 ```
+
+## autoUpdateSwitchPageSlot
+
+It's used to auto call update in the `nextPageSlot` and `previousPageSlot` when a page is changed. This can help you with auto change the item when get in the last page or when is in the first one.
+
+```kotlin
+// before open the menu to player
+const val KEY_MATERIAL_NAME_FILTER = "material-name"
+
+myMenu.putPlayerData(player, KEY_MATERIAL_NAME_FILTER, playerCommandInputMaterial)
+
+val myMenu = menu("Materials menu", 6, true) {
+
+   val nextPage = slot(6, 9, item(Material.ARROW).displayName("Next page"))
+   val previousPage = slot(6, 1, item(Material.ARROW).displayName("Previous page"))
+
+   val pagination = pagination(
+        itemsProvider = Material.values().toMutableList().asObservable(),
+        nextPageSlot = nextPage,
+        previousPageSlot = previousPage,
+        autoUpdateSwitchPageSlot = true,
+        startLine = 1,
+        endLine = 5,
+        itemsAdapterOnOpen = { items ->
+            val materialName = getPlayerData(KEY_MATERIAL_NAME_FILTER) as? String?
+            if(materialName != null) {
+                items.filter { it.name.contains(materialName, ignoreCase = true) }
+            } else {
+                items
+            }
+        }
+   ) {
+     slot {
+        onRender { material ->
+           showingItem = item(material ?: Material.STAINED_GLASS_PANE)
+        }
+        onClick { material ->
+           if(material != null) {
+               player.msg("You click at the material: ${material.name}")
+           }
+        }
+     }
+   }
+
+   nextPage.onUpdate {
+      showingItem = if(pagination.hasNextPage()) item else null
+   }
+   previousPage.onUpdate {
+     showingItem = if(pagination.hasPreviousPage()) item else null
+   }
+}
+```
+
+![RESULT]()
