@@ -28,3 +28,23 @@ The CommandFailException has a boolean argument `argMissing` usage by the `optio
 
 
 More about [Command Arguments](Command-Arguments).
+
+## Error Handling
+
+We can also handle any type of exception that can occur in your plugin by using the `errorHandler` callback.
+The handler will be set to all child/sub commands as well.
+
+```kotlin
+command("test") {
+  errorHandler { exception ->
+     when(exception) {
+        is KitNotFound -> sender.msg("&cThe introduced kit ${exception.kit} was not found.")
+        else -> defaultErrorHandling(exception)
+     }
+  }
+}
+```
+
+##### `defaultErrorHandling`
+
+By default, KotlinBukkitAPI provide an error handler similar to Bukkit. It will send a message to the player `An internal error occurred whilst executing this command` and when hover the message will show the full stack trace of the error.
