@@ -38,7 +38,7 @@ The handler will be set to all child/sub commands as well.
 command("test") {
   errorHandler { exception ->
      when(exception) {
-        is KitNotFound -> sender.msg("&cThe introduced kit ${exception.kit} was not found.")
+        is KitNotFoundException -> sender.msg("&cThe introduced kit ${exception.kit} was not found.")
         else -> defaultErrorHandling(exception)
      }
   }
