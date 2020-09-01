@@ -1,4 +1,27 @@
-## Setup dependencies
+## Setup with IntelliJ Plugin
+
+Download the KotlinBukkitAPI Tooling plugin in IntelliJ [2020.1..2020.2].
+
+- Go to File -> Settings -> Plugins -> Marketplace
+- Search for KotlinBukkitAPI Tooling
+- Install it
+
+![](https://i.imgur.com/VhYmZLK.png)
+
+- Create new project by going File -> New Project
+- Select the KotlinBukkitAPI Section and setup your plugin.
+
+![](https://i.imgur.com/jWwZkso.gif)
+
+#### More about KotlinBukkitAPI Tooling
+
+- It provides a KotlinBukkitAPI Menu DSL preview.
+![](https://i.imgur.com/9MzzAzs.gif)
+
+- [Bukkript](https://github.com/DevSrSouza/Bukkript) script auto resolving.
+![](https://i.imgur.com/RRX36mT.gif)
+
+## Setup dependencies manually
 
 ### Gradle Groovy
 ```groovy
