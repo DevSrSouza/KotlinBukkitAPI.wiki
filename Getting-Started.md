@@ -33,7 +33,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly "br.com.devsrsouza.kotlinbukkitapi:core:0.1.0-SNAPSHOT" // core
+  compileOnly "br.com.devsrsouza.kotlinbukkitapi:core:0.2.0-SNAPSHOT" // core
 }
 ```
 
@@ -44,7 +44,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly("br.com.devsrsouza.kotlinbukkitapi:core:0.1.0-SNAPSHOT") // core
+  compileOnly("br.com.devsrsouza.kotlinbukkitapi:core:0.2.0-SNAPSHOT") // core
 }
 ```
 
