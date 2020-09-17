@@ -1,3 +1,33 @@
+## Guides and instructions
+
+- [Project structure](Project-structure)
+- [Setup with IntelliJ Plugin](Setup-with-IntelliJ-Plugin)
+- [Setup manually](Setup-dependencies-manually)
+- [Setup in existent Kotlin project](Setup-in-existent-Kotlin-project)
+
+## Project structure
+
+#### Modules
+WIP
+
+#### Plugin Main.
+
+KotlinBukkitAPI works the same as work with any plugin, is not required a new type of definition, you can go just with `JavaPlugin`.
+
+However, we have a custom Plugin definition called `KotlinPlugin`, this allows more features for your plugin using KotlinBukkitAPI, like Lifecycles, and we **STRONG RECOMMEND** to you it. You can check more about the [KotlinPlugin here](https://github.com/DevSrSouza/KotlinBukkitAPI/wiki/How-KotlinPlugin-Works).
+
+```kotlin
+class MyTestPlugin : KotlinPlugin() {
+  override fun onPluginEnable() {
+    println("Hello World!")
+  }
+  override fun onPluginDisable() {
+    println("Goodbye!")
+  }
+} 
+```
+
+
 ## Setup with IntelliJ Plugin
 
 Download the KotlinBukkitAPI Tooling plugin in IntelliJ [2020.1..2020.2].
@@ -62,7 +92,7 @@ repositories {
 }
 ```
 
-## Setup plugin configuration
+#### Setup plugin.yml configuration
 Your plugin should depend on KotlinBukkitAPI, in this case, you should add it at your `plugin.yml`.
 
 Your recommendation is that you use Minecrell Gradle Plugin called [**plugin-yml**](https://github.com/Minecrell/plugin-yml) for auto create the `plugin.yml` directly from your Gradle script.
@@ -92,33 +122,14 @@ Letting KotlinBukkitAPI take care of these libraries will prevent runtime versio
 - Kaml
 - [Skedule](https://github.com/okkero/Skedule)
 
-## Plugin Main.
-
-KotlinBukkitAPI works the same as work with any plugin, is not required a new type of definition, you can go just with `JavaPlugin`.
-
-However, we have a custom Plugin definition called `KotlinPlugin`, this allows more features for your plugin using KotlinBukkitAPI, like Lifecycles, and we **STRONG RECOMMEND** to you it.
-
-```kotlin
-
-class MyTestPlugin : KotlinPlugin() {
-  override fun onPluginEnable() {
-    println("Hello World!")
-  }
-  override fun onPluginDisable() {
-    println("Goodbye!")
-  }
-} 
-
-```
-
-## Modules
-
 ## Starter Project
 We have a starter project for you with all things configured in Gradle, just clone/download and open in your IntelliJ.
 
 **[KotlinMinecraft/KBAPI-StarterProject](https://github.com/KotlinMinecraft/KBAPI-StarterProject/)**
 
 ## Preventing conflicts [IMPORTANT]
+
+After you know the [External Dependencies](External-Dependencies) that KotlinBukkitAPI provides, now we need to know about your project external dependencies.
 
 If you want to use an external Kotlin library that is not embedded by the KotlinBukkitAPI we recommend you to Shade and relocate or use PDM gradle plugin.
 
@@ -159,3 +170,12 @@ dependencies {
 This is all common cases, but KotlinBukkitAPI embedded more libraris inside it, you can check all [here Dep.kt](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/buildSrc/src/main/kotlin/Dep.kt).
 
 KotlinBukkitAPI Tooling auto generates the gradle with this excluding function to you use in your dependencies.
+
+## Setup in existent Kotlin project
+
+After we know about all dependencies that KotlinBukkitAPI ships on it and how to prevent conflicts with your project dependencies, now, we can setup KotlinBukkitAPI in an existent project.
+
+First steps
+
+- Add `KotlinBukkitAPI` to `depend` in plugin.yml
+-
