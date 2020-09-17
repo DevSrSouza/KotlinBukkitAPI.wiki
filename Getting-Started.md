@@ -117,3 +117,45 @@ class MyTestPlugin : KotlinPlugin() {
 We have a starter project for you with all things configured in Gradle, just clone/download and open in your IntelliJ.
 
 **[KotlinMinecraft/KBAPI-StarterProject](https://github.com/KotlinMinecraft/KBAPI-StarterProject/)**
+
+## Preventing conflicts [IMPORTANT]
+
+If you want to use an external Kotlin library that is not embedded by the KotlinBukkitAPI we recommend you to Shade and relocate or use PDM gradle plugin.
+
+But you need to be careful, if the library depend on Kotlin (if is a library for Kotlin) you should ALWAYS exclude kotlin to prevent conflit version with the KotlinBukkitAPI version.
+
+You should add the following configuration to your library dependency in Gradle build.
+
+```kotlin
+dependencies {
+   implementation("your-library") {
+      exclude(module = "kotlin-stdlib")
+      exclude(module = "kotlin-reflect")
+      exclude(module = "kotlinx-coroutines-core")
+      exclude(module = "kotlinx-serialization-core")
+   }
+}
+```
+
+If you have multiple libraries this could get big
+
+```kotlin
+dependencies {
+   fun ExternalModuleDependency.excluding() {
+      exclude(module = "kotlin-stdlib")
+      exclude(module = "kotlin-reflect")
+      exclude(module = "kotlinx-coroutines-core")
+      exclude(module = "kotlinx-serialization-core")
+   }
+   
+   implementation("first-library", ::excluding)
+   implementation("second-library", ::excluding)
+   implementation("third-library") {
+     excluding()
+     exclude(module = "your own exclude for or third library")
+   }
+```
+
+This is all common cases, but KotlinBukkitAPI embedded more libraris inside it, you can check all [here Dep.kt](https://github.com/DevSrSouza/KotlinBukkitAPI/blob/master/buildSrc/src/main/kotlin/Dep.kt).
+
+KotlinBukkitAPI Tooling auto generates the gradle with this excluding function to you use in your dependencies.
