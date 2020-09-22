@@ -1,9 +1,9 @@
 ## Guides and instructions
 
-- [Project structure](Project-structure)
-- [Setup with IntelliJ Plugin](Setup-with-IntelliJ-Plugin)
-- [Setup manually](Setup-dependencies-manually)
-- [Setup in existent Kotlin project](Setup-in-existent-Kotlin-project)
+- [Project structure](#Project-structure)
+- [Setup with IntelliJ Plugin](#Setup-with-IntelliJ-Plugin)
+- [Setup manually](#Setup-dependencies-manually)
+- [Setup in existent Kotlin project](#Setup-in-existent-Kotlin-project)
 
 ## Project structure
 
