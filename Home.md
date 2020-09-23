@@ -1,6 +1,6 @@
 Welcome to the KotlinBukkitAPI wiki!
 
-[![Discord](https://img.shields.io/discord/597530273009106975?style=for-the-badge&color=ORANGE&label=Discord)](https://discord.gg/HhucBqk)
+[![Discord](https://img.shields.io/discord/597530273009106975?style=for-the-badge&color=ORANGE&label=Join%20your%20Discord)](https://discord.gg/HhucBqk)
 
 **Join your discord**
 
