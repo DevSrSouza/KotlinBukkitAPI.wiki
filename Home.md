@@ -1,6 +1,8 @@
 Welcome to the KotlinBukkitAPI wiki!
 
-** Join your discord **[![Discord](https://img.shields.io/discord/597530273009106975?style=for-the-badge&color=ORANGE&label=Discord)](https://discord.gg/HhucBqk)
+**Join your discord**
+
+[![Discord](https://img.shields.io/discord/597530273009106975?style=for-the-badge&color=ORANGE&label=Discord)](https://discord.gg/HhucBqk)
 
 KotlinBukkitAPI is an API for Bukkit/SpigotAPI using the cool features Kotlin has to offer. This project is meant to make your life easier while coding, some stuff you might find useful: [Command DSL](Command-DSL), [Menu DSL](Menu-DSL), [Items extensions](Items), [Configuration](Configuration), [BungeeCord](BungeeCord), [Time utils](Time-Utils) and much more. Even more, KotlinBukkitAPI can help you well architecture your project, providing plugin lifecycle, that make your managers be decoupled from the KotlinPlugin class.
 
