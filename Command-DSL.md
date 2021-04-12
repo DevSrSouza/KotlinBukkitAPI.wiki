@@ -122,7 +122,7 @@ myPlugin.command("spawn") {
   onlyInGameMessage = "This command can be run just in game"
 
   executorPlayer {
-    sender.teleport(spawnLovation)
+    sender.teleport(spawnLocation)
     sender.msg("Teleported to the server spawn")
   }
 }
