@@ -184,7 +184,7 @@ myPlugin.simpleCommand("moneyGive") {
     }
 
     // filter only players that has account (for saffety)
-    val playersWithAccount = players.map { vaultEconomy.hasAccount(it) }
+    val playersWithAccount = players.filter { vaultEconomy.hasAccount(it) }
 
     // add the money to the players that has account using Vault API
     for(player in playersWithAccount) {
