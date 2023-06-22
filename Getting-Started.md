@@ -53,44 +53,18 @@ Download the KotlinBukkitAPI Tooling plugin in IntelliJ [2020.1..2020.2].
 
 ## Setup dependencies manually
 
-### Gradle Groovy
-```groovy
-repositories {
-  maven {
-    name = "KotlinBukkitAPI"
-    url = "http://nexus.devsrsouza.com.br/repository/maven-public/"
-  }
-}
-
-dependencies {
-  compileOnly "br.com.devsrsouza.kotlinbukkitapi:core:0.2.0-SNAPSHOT" // core
-}
-```
-
 ### Gradle Kotlin DSL
 ```kotlin
 repositories {
-  maven("http://nexus.devsrsouza.com.br/repository/maven-public/")
+  maven("https://raw.githubusercontent.com/KotlinMinecraft/KotlinBukkitAPI-Repository/main")
 }
 
 dependencies {
-  compileOnly("br.com.devsrsouza.kotlinbukkitapi:core:0.2.0-SNAPSHOT") // core
+  implementation("br.com.devsrsouza.kotlinbukkitapi:architecture:1.0.0-SNAPSHOT")
 }
 ```
 
 The recommendation is to go with **Gradle Kotlin DSL**.
-
-#### Backup repository
-
-In case that project nexus `http://nexus.devsrsouza.com.br/repository/maven-public/` is unavailable, the project is publish to `oss.frog.org` repository.
-
-```kotlin
-repositories {
-  maven("https://oss.jfrog.org/oss-snapshot-local/")
-  maven("http://nexus.okkero.com/repository/maven-releases/") //skedule
-  maven("https://repo.codemc.org/repository/maven-public") //bstats
-}
-```
 
 #### Setup plugin.yml configuration
 Your plugin should depend on KotlinBukkitAPI, in this case, you should add it at your `plugin.yml`.
