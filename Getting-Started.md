@@ -64,6 +64,23 @@ dependencies {
 }
 ```
 
+### Toml
+```toml
+[versions]
+kotlinbukkitapi = "1.0.0-SNAPSHOT"
+
+[libraries]
+kotlinbukkitapi-architecture = { module = "br.com.devsrsouza.kotlinbukkitapi:architecture", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-extensions = { module = "br.com.devsrsouza.kotlinbukkitapi:extensions", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-serialization = { module = "br.com.devsrsouza.kotlinbukkitapi:serialization", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-exposed = { module = "br.com.devsrsouza.kotlinbukkitapi:exposed", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-coroutines = { module = "br.com.devsrsouza.kotlinbukkitapi:coroutines", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-scoreboardLegacy = { module = "br.com.devsrsouza.kotlinbukkitapi:scoreboard-legacy", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-commandLegacy = { module = "br.com.devsrsouza.kotlinbukkitapi:command-legacy", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-menu = { module = "br.com.devsrsouza.kotlinbukkitapi:menu", version.ref = "kotlinbukkitapi" }
+kotlinbukkitapi-utility = { module = "br.com.devsrsouza.kotlinbukkitapi:utility", version.ref = "kotlinbukkitapi" }
+```
+
 The recommendation is to go with **Gradle Kotlin DSL**.
 
 #### Setup plugin.yml configuration
